@@ -26,6 +26,8 @@ public final class NewShopBuilder {
     public static final int WIDTH = 21;
     public static final int DEPTH = 15;
     private static final int FRONT_Z = 3;
+    private static final int CLEAR_MARGIN = 5;
+    private static final int CLEAR_HEIGHT = 32;
 
     private NewShopBuilder() {
     }
@@ -50,13 +52,16 @@ public final class NewShopBuilder {
         BlockState smoothStone = Blocks.SMOOTH_STONE.defaultBlockState();
         BlockState cobble = Blocks.COBBLESTONE.defaultBlockState();
 
+        // Clear trees/terrain and grade a neat leveled apron around the shop
+        gradeSurroundings(level, ox, baseY, oz);
+
         // Grade the plot: clear the volume and fill gaps under it
         for (int x = 0; x < WIDTH; x++) {
             for (int z = 0; z < DEPTH; z++) {
                 for (int dy = 1; dy <= 12; dy++) {
                     set(level, ox + x, baseY + dy, oz + z, air);
                 }
-                for (int dy = 1; dy <= 4; dy++) {
+                for (int dy = 1; dy <= 10; dy++) {
                     BlockPos below = new BlockPos(ox + x, baseY - dy, oz + z);
                     if (level.getBlockState(below).isAir() || !level.getBlockState(below).isSolidRender()) {
                         level.setBlock(below, cobble, 3);
@@ -160,13 +165,11 @@ public final class NewShopBuilder {
             set(level, ox + x, baseY + 5, oz + FRONT_Z - 1, wool);
         }
 
-        // Outdoor props: vending machine, delivery mailbox, lamp posts, illuminated sign
+        // Outdoor props: vending machine, delivery mailbox, lamp posts
         set(level, ox + 5, baseY + 1, oz + FRONT_Z - 1,
                 ModBlocks.VENDING_MACHINE.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
         set(level, ox + 15, baseY + 1, oz + FRONT_Z - 1,
                 ModBlocks.DELIVERY_MAILBOX.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
-        set(level, ox + 10, baseY + 7, oz + FRONT_Z - 1,
-                ModBlocks.MARKET_SIGN.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
         for (int lx : new int[]{2, 18}) {
             set(level, ox + lx, baseY + 1, oz + 1, tiles);
             set(level, ox + lx, baseY + 2, oz + 1, tiles);
@@ -244,6 +247,40 @@ public final class NewShopBuilder {
             guard.setPos(ox + 6.5, baseY + 1, oz + 4.5);
             guard.setHomePos(new BlockPos(ox + 6, baseY + 1, oz + 4));
             level.addFreshEntity(guard);
+        }
+    }
+
+    /** Levels the ring around the footprint: cuts hills above baseY, clears trees/plants, fills dips with dirt. */
+    public static void gradeSurroundings(ServerLevel level, int ox, int baseY, int oz) {
+        BlockState grass = Blocks.GRASS_BLOCK.defaultBlockState();
+        BlockState paving = Blocks.POLISHED_ANDESITE.defaultBlockState();
+        BlockState dirt = Blocks.DIRT.defaultBlockState();
+        BlockState air = Blocks.AIR.defaultBlockState();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        int maxY = Math.min(level.getMaxY() - 1, baseY + CLEAR_HEIGHT);
+        for (int x = ox - CLEAR_MARGIN; x < ox + WIDTH + CLEAR_MARGIN; x++) {
+            for (int z = oz - CLEAR_MARGIN; z < oz + DEPTH + CLEAR_MARGIN; z++) {
+                if (x >= ox && x < ox + WIDTH && z >= oz && z < oz + DEPTH) {
+                    continue;
+                }
+                for (int y = baseY + 1; y <= maxY; y++) {
+                    BlockState state = level.getBlockState(pos.set(x, y, z));
+                    if (state.isAir() || !state.getFluidState().isEmpty()) {
+                        continue;
+                    }
+                    level.setBlock(pos.set(x, y, z), air, 3);
+                }
+                boolean sidewalk = x >= ox - 1 && x <= ox + WIDTH && z >= oz - 1 && z <= oz + DEPTH;
+                boolean forecourt = x >= ox + 7 && x <= ox + 13 && z >= oz - CLEAR_MARGIN && z < oz;
+                level.setBlock(pos.set(x, baseY, z), sidewalk || forecourt ? paving : grass, 3);
+                for (int dy = 1; dy <= 16; dy++) {
+                    BlockPos below = new BlockPos(x, baseY - dy, z);
+                    if (level.getBlockState(below).isSolidRender()) {
+                        break;
+                    }
+                    level.setBlock(below, dirt, 3);
+                }
+            }
         }
     }
 

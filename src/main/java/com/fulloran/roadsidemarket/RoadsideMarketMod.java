@@ -1,5 +1,6 @@
 package com.fulloran.roadsidemarket;
 
+import com.fulloran.roadsidemarket.command.MarketLocateCommand;
 import com.fulloran.roadsidemarket.economy.DeliveryManager;
 import com.fulloran.roadsidemarket.economy.MarketWorldState;
 import com.fulloran.roadsidemarket.network.MarketNetworking;
@@ -13,6 +14,7 @@ import com.fulloran.roadsidemarket.world.MarketLocator;
 import com.fulloran.roadsidemarket.world.MarketSecurityHandler;
 import com.fulloran.roadsidemarket.world.MobileSupplierSpawner;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
@@ -44,6 +46,8 @@ public class RoadsideMarketMod implements ModInitializer {
 		MarketNetworking.registerPayloadsAndServerHandlers();
 		MarketSecurityHandler.register();
 		MobileSupplierSpawner.register();
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
+				MarketLocateCommand.register(dispatcher));
 
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			DeliveryManager.tickDeliveries(server.overworld());

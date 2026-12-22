@@ -1,7 +1,6 @@
 package com.fulloran.roadsidemarket.registry;
 
 import com.fulloran.roadsidemarket.RoadsideMarketMod;
-import com.fulloran.roadsidemarket.item.AllInOneCatalogItem;
 import com.fulloran.roadsidemarket.item.MarketPhoneItem;
 import com.fulloran.roadsidemarket.item.MarketWalletItem;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
@@ -30,9 +29,6 @@ public final class ModItems {
 
     public static final Item MARKET_CREDIT_CARD = register("market_credit_card", Item::new,
             new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
-
-    public static final Item ALL_IN_ONE_CATALOG = register("all_in_one_catalog", AllInOneCatalogItem::new,
-            new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
 
     public static final Item MARKET_PHONE = register("market_phone", MarketPhoneItem::new,
             new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
@@ -76,7 +72,6 @@ public final class ModItems {
                         output.accept(MARKET_COIN);
                         output.accept(MARKET_WALLET);
                         output.accept(MARKET_CREDIT_CARD);
-                        output.accept(ALL_IN_ONE_CATALOG);
                         output.accept(MARKET_PHONE);
                         output.accept(ORDER_RECEIPT);
                         output.accept(MARKET_COFFEE);

@@ -122,8 +122,6 @@ public class RoadsideMarketPiece extends StructurePiece {
         for (int x = 10; x <= 18; x++) placeBlock(level, darkRed, x, 11, 3, chunkBox);
         for (int x = 11; x <= 17; x++) placeBlock(level, cream, x, 12, 3, chunkBox);
         placeBlock(level, cream, 17, 11, 3, chunkBox);
-        placeBlock(level, ModBlocks.MARKET_SIGN.defaultBlockState()
-                .setValue(HorizontalDirectionalBlock.FACING, FRONT_FACING), 14, 12, 2, chunkBox);
 
         int counterZ = 13;
         for (int x = 11; x <= 18; x++) {

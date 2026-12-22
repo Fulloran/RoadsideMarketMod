@@ -6,13 +6,14 @@ A balanced survival economy mod for **Minecraft 26.3** (Fabric). It adds a Roads
 
 - **Roadside Mini-Mall** — a pre-built market structure that generates in the overworld. On first join you are brought to the market and the world spawn is moved there.
 - **Cash economy** — Market Coins (`1 emerald = 12 coins`, `1 gold ingot = 8 coins`), a Coin Wallet and a VIP Market Card (`-5%` on purchases, faster delivery).
+- **Vending machine** — click to buy food and drinks from a dedicated menu.
 - **Catalogue UI** — modern paged store with categories, light/dark theme, item detail popup with quantity picker and a shopping cart.
 - **Daily deals** — every in-game day the market picks a discounted item (`-30%`) and a boosted buyback item (`+50%`).
 - **Orders & delivery** — order goods by phone or at the Order Terminal; they arrive after a delay (2 days, 1 day with VIP card) in your Parcel Delivery Mailbox.
 - **Phone orders only** — the Market Phone opens the catalog remotely, but only for placing orders.
 - **Modded items** — items from other installed mods are automatically added to the catalogue (can be disabled in config).
 - **Security zone** — market guards protect the mall; killing one wakes The Warden.
-- **Mobile Supplier** — an NPC that periodically arrives near the market with the All-in-One Catalog.
+- **Mobile Supplier** — an NPC that periodically arrives near the market and opens the market catalogue when clicked.
 - **144 languages** — UI and messages are localized for every language Minecraft ships with.
 - **Config file** — `config/roadside_market.json` (created on first launch).
 
@@ -40,9 +41,8 @@ A balanced survival economy mod for **Minecraft 26.3** (Fabric). It adds a Roads
 | Market Phone | Iron Ingots, Glass Pane, Redstone, VIP Market Card (`IGI / IRI / ICI`) |
 | Order & Checkout Terminal | Iron Ingots, Glass Pane, Redstone, Market Coin (`IGI / RCR / III`) |
 | Parcel Delivery Mailbox | Iron Ingots, Blue Dye, Chest (`IBI / ICI / I I`, spaces = empty) |
-| All-in-One Catalog | Book, Gold Ingot, Redstone (` G / GBG / R`, spaces = empty) — opens the catalog anywhere |
 
-The Coin Wallet stores coins and withdraws them as items, the All-in-One Catalog lets you browse the catalogue remotely, and the Market Phone adds remote ordering with mailbox delivery.
+The Coin Wallet stores coins and withdraws them as items, the Market Phone adds remote ordering with mailbox delivery.
 
 ## Configuration
 

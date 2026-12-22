@@ -13,6 +13,8 @@ import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 public record MarketOffer(
@@ -34,7 +36,11 @@ public record MarketOffer(
     }
 
     public ItemStack createStack(MinecraftServer server) {
-        ItemStack stack = new ItemStack(item, count);
+        return createStack(server, count);
+    }
+
+    public ItemStack createStack(MinecraftServer server, int amount) {
+        ItemStack stack = new ItemStack(item, Math.max(1, amount));
         if (specialTag != null && specialTag.startsWith("ench:") && server != null) {
             String[] parts = specialTag.split(":");
             if (parts.length == 3) {
@@ -50,6 +56,39 @@ public record MarketOffer(
             }
         }
         return stack;
+    }
+
+    /** Splits a piece count into bundle-sized stacks plus a remainder stack. */
+    public List<ItemStack> createStacks(MinecraftServer server, int pieces) {
+        List<ItemStack> stacks = new ArrayList<>();
+        int remaining = Math.max(0, pieces);
+        int per = Math.max(1, count);
+        while (remaining > 0) {
+            int take = Math.min(per, remaining);
+            stacks.add(createStack(server, take));
+            remaining -= take;
+        }
+        return stacks;
+    }
+
+    /** Cost of buying {@code pieces} single items: the bundle price scaled proportionally, rounded up. */
+    public int buyCost(int pieces, String dailyDealBuyId, boolean hasVipCard) {
+        if (pieces <= 0) {
+            return 0;
+        }
+        long unit = effectiveBuyPrice(dailyDealBuyId, hasVipCard);
+        long per = Math.max(1, count);
+        return (int) ((pieces * unit + per - 1) / per);
+    }
+
+    /** Coins earned for selling {@code pieces} single items: the bundle price scaled proportionally, rounded down. */
+    public int sellEarn(int pieces, String dailyDealSellId) {
+        if (pieces <= 0) {
+            return 0;
+        }
+        long unit = effectiveSellPrice(dailyDealSellId);
+        long per = Math.max(1, count);
+        return (int) ((pieces * unit) / per);
     }
 
     public ItemStack createClientPreviewStack() {

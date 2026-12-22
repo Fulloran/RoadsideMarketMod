@@ -18,6 +18,7 @@ import net.minecraft.client.renderer.entity.EntityRenderers;
 public class RoadsideMarketClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        ItemDescriptions.register();
         UnbakedModelDeserializer.register(RoadsideMarketMod.id("obj"), new ObjModelLoader());
 
         EntityRenderers.register(ModEntities.MOBILE_SUPPLIER, MobileSupplierRenderer::new);
@@ -27,7 +28,13 @@ public class RoadsideMarketClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(MarketPayloads.OpenCatalogPayload.TYPE, (payload, context) -> {
             context.client().execute(() -> {
                 Minecraft mc = context.client();
-                if (mc.gui.screen() instanceof MarketScreen existing) {
+                if ("vending".equals(payload.sourceKey())) {
+                    if (mc.gui.screen() instanceof com.fulloran.roadsidemarket.client.screen.VendingScreen existing) {
+                        existing.updateData(payload);
+                    } else {
+                        mc.gui.setScreen(new com.fulloran.roadsidemarket.client.screen.VendingScreen(payload));
+                    }
+                } else if (mc.gui.screen() instanceof MarketScreen existing) {
                     existing.updateData(payload);
                 } else {
                     mc.gui.setScreen(new MarketScreen(payload));

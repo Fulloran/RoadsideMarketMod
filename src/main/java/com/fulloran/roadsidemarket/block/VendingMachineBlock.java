@@ -52,29 +52,9 @@ public class VendingMachineBlock extends HorizontalDirectionalBlock {
         if (level.isClientSide()) {
             return InteractionResult.SUCCESS;
         }
-        // Quick-vend: Shift+Click cycles/buys Bread (4 coins), normal click buys Coffee (6) or Soda (5)
-        boolean buySoda = player.isShiftKeyDown();
-        ItemStack vendItem = buySoda ? new ItemStack(ModItems.MARKET_SODA) : new ItemStack(ModItems.MARKET_COFFEE);
-        int price = buySoda ? 5 : 6;
-
-        if (!CurrencyHelper.consumeCoins(player, price)) {
-            // Fallback to bread snack if player only has 3-4 coins
-            if (CurrencyHelper.consumeCoins(player, 3)) {
-                CurrencyHelper.giveItemOrDrop(player, new ItemStack(Items.BREAD, 2));
-                level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.8f, 1.15f);
-                player.sendOverlayMessage(Component.translatable("message.roadside_market.vending_bought_snack"));
-                return InteractionResult.CONSUME;
-            }
-            player.sendOverlayMessage(Component.translatable("message.roadside_market.vending_no_coins", price));
-            return InteractionResult.CONSUME;
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+            com.fulloran.roadsidemarket.network.MarketNetworking.openCatalogScreen(sp, true, "all", "vending");
         }
-
-        CurrencyHelper.giveItemOrDrop(player, vendItem);
-        level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.9f, 1.25f);
-        if (level instanceof ServerLevel sl) {
-            sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 6, 0.25, 0.25, 0.25, 0.02);
-        }
-        player.sendOverlayMessage(Component.translatable("message.roadside_market.vending_bought", vendItem.getHoverName(), price));
         return InteractionResult.CONSUME;
     }
 }

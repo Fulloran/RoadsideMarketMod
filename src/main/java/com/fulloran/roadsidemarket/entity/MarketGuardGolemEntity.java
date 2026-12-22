@@ -1,10 +1,12 @@
 package com.fulloran.roadsidemarket.entity;
 
+import com.fulloran.roadsidemarket.world.MarketSecurityHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.golem.IronGolem;
@@ -76,6 +78,20 @@ public class MarketGuardGolemEntity extends IronGolem {
             setTarget(player);
         }
         return super.hurtServer(level, source, amount);
+    }
+
+    @Override
+    public void setTarget(LivingEntity target) {
+        // IronGolem по умолчанию атакует любой Enemy в радиусе 5 блоков — включая Хранителя возмездия
+        if (MarketSecurityHandler.isMarketWarden(target)) {
+            return;
+        }
+        super.setTarget(target);
+    }
+
+    @Override
+    public boolean canAttack(LivingEntity target) {
+        return !MarketSecurityHandler.isMarketWarden(target) && super.canAttack(target);
     }
 
     @Override

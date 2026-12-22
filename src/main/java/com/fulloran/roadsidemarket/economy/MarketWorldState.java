@@ -41,7 +41,8 @@ public class MarketWorldState extends SavedData {
             String offerId,
             int quantity,
             long readyDay,
-            boolean delivered
+            boolean delivered,
+            boolean pieces
     ) {
         public static final Codec<DeliveryOrder> CODEC = RecordCodecBuilder.create(inst -> inst.group(
                 Codec.STRING.fieldOf("order_id").forGetter(DeliveryOrder::orderId),
@@ -49,11 +50,12 @@ public class MarketWorldState extends SavedData {
                 Codec.STRING.fieldOf("offer_id").forGetter(DeliveryOrder::offerId),
                 Codec.INT.fieldOf("quantity").forGetter(DeliveryOrder::quantity),
                 Codec.LONG.fieldOf("ready_day").forGetter(DeliveryOrder::readyDay),
-                Codec.BOOL.fieldOf("delivered").forGetter(DeliveryOrder::delivered)
+                Codec.BOOL.fieldOf("delivered").forGetter(DeliveryOrder::delivered),
+                Codec.BOOL.optionalFieldOf("pieces", false).forGetter(DeliveryOrder::pieces)
         ).apply(inst, DeliveryOrder::new));
 
         public DeliveryOrder markDelivered() {
-            return new DeliveryOrder(orderId, playerUuid, offerId, quantity, readyDay, true);
+            return new DeliveryOrder(orderId, playerUuid, offerId, quantity, readyDay, true, pieces);
         }
     }
 
@@ -89,7 +91,8 @@ public class MarketWorldState extends SavedData {
             Codec.BOOL.optionalFieldOf("new_shop_built", false).forGetter(s -> s.newShopBuilt),
             Codec.BOOL.optionalFieldOf("designs_swapped", false).forGetter(s -> s.designsSwapped),
             Codec.BOOL.optionalFieldOf("single_shop", false).forGetter(s -> s.singleShopLayout),
-            Codec.BOOL.optionalFieldOf("shop_refreshed", false).forGetter(s -> s.shopRefreshed)
+            Codec.BOOL.optionalFieldOf("shop_refreshed", false).forGetter(s -> s.shopRefreshed),
+            Codec.BOOL.optionalFieldOf("surroundings_cleared", false).forGetter(s -> s.surroundingsCleared)
     ).apply(inst, MarketWorldState::new));
 
     public static final SavedDataType<MarketWorldState> TYPE = new SavedDataType<>(
@@ -111,6 +114,7 @@ public class MarketWorldState extends SavedData {
     private boolean designsSwapped = false;
     private boolean singleShopLayout = false;
     private boolean shopRefreshed = false;
+    private boolean surroundingsCleared = false;
 
     public static final int CLASSIC_SPAN_X = 30;
     public static final int CLASSIC_SPAN_Z = 20;
@@ -123,7 +127,8 @@ public class MarketWorldState extends SavedData {
     public MarketWorldState(List<SecurityZone> zones, long dealDay, String buyId, String sellId,
                             List<DeliveryOrder> orders, List<MailboxLocation> mailboxes,
                             List<CooldownEntry> cooldownEntries, boolean startMarketSpawned, boolean newShopBuilt,
-                            boolean designsSwapped, boolean singleShopLayout, boolean shopRefreshed) {
+                            boolean designsSwapped, boolean singleShopLayout, boolean shopRefreshed,
+                            boolean surroundingsCleared) {
         this.securityZones.addAll(zones);
         this.dealDay = dealDay;
         this.dailyDealBuyId = buyId;
@@ -138,6 +143,7 @@ public class MarketWorldState extends SavedData {
         this.designsSwapped = designsSwapped;
         this.singleShopLayout = singleShopLayout;
         this.shopRefreshed = shopRefreshed;
+        this.surroundingsCleared = surroundingsCleared;
     }
 
     public boolean hasStartMarketSpawned() {
@@ -190,6 +196,15 @@ public class MarketWorldState extends SavedData {
 
     public void markShopRefreshed() {
         this.shopRefreshed = true;
+        setDirty();
+    }
+
+    public boolean hasSurroundingsCleared() {
+        return surroundingsCleared;
+    }
+
+    public void markSurroundingsCleared() {
+        this.surroundingsCleared = true;
         setDirty();
     }
 
@@ -307,7 +322,7 @@ public class MarketWorldState extends SavedData {
 
     public DeliveryOrder addOrder(UUID playerUuid, String offerId, int quantity, long readyDay) {
         String id = UUID.randomUUID().toString().substring(0, 8);
-        DeliveryOrder order = new DeliveryOrder(id, playerUuid.toString(), offerId, quantity, readyDay, false);
+        DeliveryOrder order = new DeliveryOrder(id, playerUuid.toString(), offerId, quantity, readyDay, false, true);
         orders.add(order);
         setDirty();
         return order;

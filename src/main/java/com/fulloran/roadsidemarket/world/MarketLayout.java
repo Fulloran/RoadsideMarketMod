@@ -27,6 +27,11 @@ public final class MarketLayout {
     }
 
     public static Built ensure(ServerLevel level, MarketWorldState state, BlockPos near) {
+        if (!state.hasStartMarketSpawned()
+                && state.getZoneOfSize(MarketWorldState.CLASSIC_SPAN_X, MarketWorldState.CLASSIC_SPAN_Z).isEmpty()
+                && state.getZoneOfSize(MarketWorldState.MODERN_SPAN_X, MarketWorldState.MODERN_SPAN_Z).isEmpty()) {
+            return new Built(buildModernStart(level, state, near), false);
+        }
         if (state.hasSingleShopLayout()) {
             if (state.hasStartMarketSpawned()) {
                 upgradeExistingShop(level, state,
@@ -43,6 +48,10 @@ public final class MarketLayout {
                                             MarketWorldState.SecurityZone modern) {
         if (modern == null) {
             return;
+        }
+        if (!state.hasSurroundingsCleared()) {
+            NewShopBuilder.gradeSurroundings(level, modern.minX(), modern.minY(), modern.minZ());
+            state.markSurroundingsCleared();
         }
         if (!state.hasShopRefreshed()) {
             NewShopBuilder.applyDecor(level, modern.minX(), modern.minY(), modern.minZ());
@@ -109,22 +118,26 @@ public final class MarketLayout {
         state.markStartMarketSpawned();
         state.markSingleShopLayout();
         state.markShopRefreshed();
+        state.markSurroundingsCleared();
         return new Built(new BlockPos(mox + 10, cy + 1, moz + 7), existed);
     }
 
     private static BlockPos buildModernStart(ServerLevel level, MarketWorldState state, BlockPos near) {
-        int ox = near.getX() + 20;
-        int oz = near.getZ() + 20;
-        int baseY = level.getHeight(Heightmap.Types.WORLD_SURFACE,
-                ox + NewShopBuilder.WIDTH / 2, oz + NewShopBuilder.DEPTH / 2) - 1;
+        MarketSiteFinder.Site site = MarketSiteFinder.find(level, near);
+        if (site == null) {
+            com.fulloran.roadsidemarket.RoadsideMarketMod.LOGGER.warn("No suitable market site near {}", near);
+            return null;
+        }
+        int ox = site.x(), baseY = site.y(), oz = site.z();
         NewShopBuilder.buildAt(level, ox, baseY, oz);
         state.addSecurityZone(new MarketWorldState.SecurityZone(
                 ox, baseY, oz, ox + NewShopBuilder.WIDTH - 1, baseY + 10, oz + NewShopBuilder.DEPTH - 1));
         state.markStartMarketSpawned();
+        state.markSingleShopLayout();
         state.markShopRefreshed();
+        state.markSurroundingsCleared();
         return new BlockPos(ox + 10, baseY + 1, oz + 7);
     }
-
     private static BlockPos modernSpawn(MarketWorldState.SecurityZone zone) {
         return new BlockPos(zone.minX() + 10, zone.minY() + 1, zone.minZ() + 7);
     }

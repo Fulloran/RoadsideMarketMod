@@ -254,6 +254,10 @@ public class WalletScreen extends Screen {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
+        if (event.isEscape() || (minecraft != null && minecraft.options.keyInventory.matches(event))) {
+            onClose();
+            return true;
+        }
         if (event.isEscape()) {
             onClose();
             return true;

@@ -533,19 +533,30 @@ public class MarketScreen extends Screen {
         return row.buyPrice() <= 0 && row.sellPrice() > 0;
     }
 
-    private int ownedCount(MarketOffer offer) {
+    private int ownedPieces(MarketOffer offer) {
         if (this.minecraft == null || this.minecraft.player == null) return 0;
-        return CurrencyHelper.countMatchingItems(this.minecraft.player, offer.item()) / Math.max(1, offer.count());
+        return CurrencyHelper.countMatchingItems(this.minecraft.player, offer.item());
     }
 
     private int popupMaxQty() {
         if (buyPopupRow == null) return 1;
         MarketOffer offer = buyPopupRow.offer();
+        int bundle = Math.max(1, offer.count());
         if (sellOnly(buyPopupRow)) {
-            return Math.max(1, Math.min(64, ownedCount(offer)));
+            return Math.max(1, Math.min(64 * bundle, ownedPieces(offer)));
         }
-        if (offer.effectiveCooldownDays() > 0) return 1;
-        return 64;
+        if (offer.effectiveCooldownDays() > 0) return bundle;
+        return 64 * bundle;
+    }
+
+    private int popupBuyCost(OfferRow row, int pieces) {
+        int bundle = Math.max(1, row.offer().count());
+        return (int) (((long) pieces * row.buyPrice() + bundle - 1) / bundle);
+    }
+
+    private int popupSellEarn(OfferRow row, int pieces) {
+        int bundle = Math.max(1, row.offer().count());
+        return (int) (((long) pieces * row.sellPrice()) / bundle);
     }
 
     private void openBuyPopup(OfferRow row) {
@@ -590,16 +601,18 @@ public class MarketScreen extends Screen {
         }
         if (sellOnly(row)) {
             int qty = buyPopupQty;
-            if (ownedCount(row.offer()) < qty) {
-                showToast(Component.translatable("message.roadside_market.not_enough_items", row.offer().count() * qty).getString(), 0xFFDC2626);
+            int earn = popupSellEarn(row, qty);
+            if (ownedPieces(row.offer()) < qty) {
+                showToast(Component.translatable("message.roadside_market.not_enough_items", qty).getString(), 0xFFDC2626);
                 return;
             }
+            if (earn <= 0) return;
             closeBuyPopup();
             sendAction(MarketNetworking.ACTION_SELL, row.offer().id(), qty);
             return;
         }
         if (row.cooldownDays() > 0 || row.buyPrice() <= 0) return;
-        int total = row.buyPrice() * buyPopupQty;
+        int total = popupBuyCost(row, buyPopupQty);
         if (total > liveCoins()) {
             showToast(Component.translatable("message.roadside_market.not_enough_coins", total).getString(), 0xFFDC2626);
             return;
@@ -617,8 +630,9 @@ public class MarketScreen extends Screen {
     private void addToCartFromDetail() {
         OfferRow row = buyPopupRow;
         if (row == null || !canAddToCart(row)) return;
-        int qty = Math.max(1, Math.min(64, buyPopupQty));
-        int merged = Math.min(64, CART.getOrDefault(row.offer().id(), 0) + qty);
+        int maxQty = 64 * Math.max(1, row.offer().count());
+        int qty = Math.max(1, Math.min(maxQty, buyPopupQty));
+        int merged = Math.min(maxQty, CART.getOrDefault(row.offer().id(), 0) + qty);
         CART.put(row.offer().id(), merged);
         closeBuyPopup();
         showToast(Component.translatable("screen.roadside_market.cart_added",
@@ -635,12 +649,17 @@ public class MarketScreen extends Screen {
         return offer.effectiveBuyPrice(data.dailyDealBuyId(), data.hasVipCard());
     }
 
+    private int cartLineCost(MarketOffer offer, int pieces) {
+        int bundle = Math.max(1, offer.count());
+        return (int) (((long) pieces * cartUnitPrice(offer) + bundle - 1) / bundle);
+    }
+
     private int cartTotalValue() {
         int total = 0;
         for (Map.Entry<String, Integer> e : CART.entrySet()) {
             Optional<MarketOffer> opt = MarketCatalog.findById(e.getKey());
             if (opt.isPresent()) {
-                total += cartUnitPrice(opt.get()) * e.getValue();
+                total += cartLineCost(opt.get(), e.getValue());
             }
         }
         return total;
@@ -653,7 +672,8 @@ public class MarketScreen extends Screen {
     private void changeCartQty(String offerId, int delta) {
         Integer cur = CART.get(offerId);
         if (cur == null) return;
-        int next = Math.max(0, Math.min(64, cur + delta));
+        int maxQty = MarketCatalog.findById(offerId).map(o -> 64 * Math.max(1, o.count())).orElse(64);
+        int next = Math.max(0, Math.min(maxQty, cur + delta));
         if (next <= 0) {
             CART.remove(offerId);
         } else {
@@ -692,15 +712,18 @@ public class MarketScreen extends Screen {
         } catch (Exception ignored) {
         }
         MarketOffer offer = row.offer();
-        if (offer.count() > 1) {
+        boolean sellOnlyRow = sellOnly(row);
+        if (offer.count() > 1 && !sellOnlyRow) {
             lines.add(Component.translatable("screen.roadside_market.detail_split", offer.count()).getString());
         }
         if (offer.effectiveCooldownDays() > 0) {
             lines.add(Component.translatable("screen.roadside_market.limit_days", offer.effectiveCooldownDays()).getString());
         }
-        if (sellOnly(row)) {
-            lines.add(Component.translatable("screen.roadside_market.detail_sell_only", row.sellPrice()).getString());
-            lines.add(Component.translatable("screen.roadside_market.detail_owned", ownedCount(offer) * offer.count()).getString());
+        if (sellOnlyRow) {
+            if (offer.count() == 1) {
+                lines.add(Component.translatable("screen.roadside_market.detail_sell_only", row.sellPrice()).getString());
+            }
+            lines.add(Component.translatable("screen.roadside_market.detail_owned", ownedPieces(offer)).getString());
         } else if ("phone".equals(data.sourceKey())) {
             lines.add(Component.translatable("screen.roadside_market.detail_phone").getString());
         } else if (canAddToCart(row)) {
@@ -746,7 +769,9 @@ public class MarketScreen extends Screen {
         gui.text(this.font, fitText(Component.translatable(row.offer().category().translationKey()).getString(), POPUP_W - 96),
                 px + 60, py + 40, textMuted, false);
         String priceLine = sellOnly(row)
-                ? Component.translatable("screen.roadside_market.sell_tag", row.sellPrice()).getString()
+                ? (row.offer().count() > 1
+                ? Component.translatable("screen.roadside_market.sell_unit_multi", row.sellPrice(), row.offer().count()).getString()
+                : Component.translatable("screen.roadside_market.sell_tag", row.sellPrice()).getString())
                 : (row.offer().count() > 1
                 ? Component.translatable("screen.roadside_market.buy_unit_multi", row.buyPrice(), row.offer().count()).getString()
                 : Component.translatable("screen.roadside_market.price_tag", row.buyPrice()).getString());
@@ -766,7 +791,8 @@ public class MarketScreen extends Screen {
         drawButton(gui, px + 104, rowY, 22, 20, "-", 0xFF334155, buyPopupQty > 1, mouseX, mouseY);
         drawButton(gui, px + 194, rowY, 22, 20, "+", 0xFF334155, buyPopupQty < mxq, mouseX, mouseY);
         float flash = Math.max(0f, 1f - (now - buyQtyAtMs) / 240f);
-        gui.centeredText(this.font, "x" + buyPopupQty, px + 160, rowY + 6, lerpColor(textPrimary, 0xFF16A34A, flash));
+        String qtyLabel = Component.translatable("screen.roadside_market.qty_pcs", buyPopupQty).getString();
+        gui.centeredText(this.font, fitText(qtyLabel, 64), px + 160, rowY + 6, lerpColor(textPrimary, 0xFF16A34A, flash));
 
         // Preset chips
         int chipY = py + 156;
@@ -786,19 +812,20 @@ public class MarketScreen extends Screen {
                 maxSel ? 0xFF0284C7 : 0xFF475569, true, mouseX, mouseY);
 
         // Total line
-        int total = row.buyPrice() * buyPopupQty;
+        int total = sellOnly(row) ? popupSellEarn(row, buyPopupQty) : popupBuyCost(row, buyPopupQty);
         boolean affordable = total <= liveCoins();
         String totalText = sellOnly(row)
                 ? Component.translatable("screen.roadside_market.sell_tag", total).getString()
                 : Component.translatable("screen.roadside_market.buy_total", total).getString();
-        int totalColor = sellOnly(row) ? 0xFF0284C7 : (affordable ? 0xFF16A34A : 0xFFEF4444);
+        int totalColor = sellOnly(row) ? (total > 0 ? 0xFF0284C7 : 0xFFEF4444)
+                : (affordable ? 0xFF16A34A : 0xFFEF4444);
         gui.centeredText(this.font, totalText, px + POPUP_W / 2, py + 178, totalColor);
 
         // Action buttons
         int btnY = py + 200;
         if (sellOnly(row)) {
             drawButton(gui, px + 14, btnY, 92, 24, Component.translatable("screen.roadside_market.detail_sell").getString(),
-                    0xFF0284C7, data.canTrade() && ownedCount(row.offer()) >= buyPopupQty, mouseX, mouseY);
+                    0xFF0284C7, data.canTrade() && ownedPieces(row.offer()) >= buyPopupQty && total > 0, mouseX, mouseY);
             drawButton(gui, px + 114, btnY, 92, 24, Component.translatable("screen.roadside_market.detail_add_cart").getString(),
                     0xFF0EA5E9, false, mouseX, mouseY);
         } else {
@@ -841,14 +868,15 @@ public class MarketScreen extends Screen {
             ItemStack preview = offer.createClientPreviewStack();
             int qty = e.getValue();
             int unit = cartUnitPrice(offer);
-            int lineTotal = unit * qty;
+            int lineTotal = cartLineCost(offer, qty);
             gui.fill(mainX + 2, ry + 1, mainX + mainW - 2, ry + CART_ROW_H - 2, previewBg);
             gui.item(preview, mainX + 8, ry + 8);
             gui.itemDecorations(this.font, preview, mainX + 8, ry + 8);
             String name = fitText(preview.getHoverName().getString(), mainW - 250);
             gui.text(this.font, name, mainX + 30, ry + 5, textPrimary, false);
-            String unitText = Component.translatable("screen.roadside_market.price_tag", unit).getString()
-                    + (offer.count() > 1 ? " x" + offer.count() : "");
+            String unitText = offer.count() > 1
+                    ? Component.translatable("screen.roadside_market.buy_unit_multi", unit, offer.count()).getString()
+                    : Component.translatable("screen.roadside_market.price_tag", unit).getString();
             gui.text(this.font, fitText(unitText, mainW - 250), mainX + 30, ry + 19, textMuted, false);
 
             int minusX = mainX + mainW - 118;
@@ -861,7 +889,7 @@ public class MarketScreen extends Screen {
             gui.text(this.font, lineTotalStr, minusX - 10 - this.font.width(lineTotalStr), ry + 13, lineTotalColor, false);
             drawButton(gui, minusX, ctrlY, 18, 18, "-", 0xFF475569, true, mouseX, mouseY);
             gui.centeredText(this.font, "x" + qty, qtyCx, ry + 13, textPrimary);
-            drawButton(gui, plusX, ctrlY, 18, 18, "+", 0xFF475569, qty < 64, mouseX, mouseY);
+            drawButton(gui, plusX, ctrlY, 18, 18, "+", 0xFF475569, qty < 64 * Math.max(1, offer.count()), mouseX, mouseY);
             drawButton(gui, delX, ctrlY, 18, 18, "X", 0xFFDC2626, true, mouseX, mouseY);
         }
         gui.disableScissor();
@@ -1148,7 +1176,7 @@ public class MarketScreen extends Screen {
         int cy = gridY + rowIdx * rowPitch - scrollPx;
         boolean sellChip = mx >= cx + CARD_W - 48 && mx <= cx + CARD_W - 6 && my >= cy + 59 && my <= cy + 77;
         if (sellChip && data.canTrade() && row.cooldownDays() == 0 && sellOnly(row)) {
-            sendAction(MarketNetworking.ACTION_SELL, row.offer().id(), 1);
+            sendAction(MarketNetworking.ACTION_SELL, row.offer().id(), Math.max(1, row.offer().count()));
             return true;
         }
         openBuyPopup(row);
@@ -1157,6 +1185,10 @@ public class MarketScreen extends Screen {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
+        if (event.isEscape() || (minecraft != null && minecraft.options.keyInventory.matches(event) && (searchBox == null || !searchBox.isFocused()))) {
+            onClose();
+            return true;
+        }
         if (buyPopupRow != null) {
             if (event.isEscape()) {
                 closeBuyPopup();

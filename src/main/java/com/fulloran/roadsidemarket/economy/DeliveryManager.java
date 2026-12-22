@@ -122,8 +122,12 @@ public final class DeliveryManager {
     private static List<ItemStack> buildOrderItems(ServerLevel level, MarketWorldState.DeliveryOrder order) {
         List<ItemStack> list = new ArrayList<>();
         MarketCatalog.findById(order.offerId()).ifPresent(offer -> {
-            for (int i = 0; i < Math.max(1, order.quantity()); i++) {
-                list.add(offer.createStack(level.getServer()));
+            if (order.pieces()) {
+                list.addAll(offer.createStacks(level.getServer(), order.quantity()));
+            } else {
+                for (int i = 0; i < Math.max(1, order.quantity()); i++) {
+                    list.add(offer.createStack(level.getServer()));
+                }
             }
         });
         return list;

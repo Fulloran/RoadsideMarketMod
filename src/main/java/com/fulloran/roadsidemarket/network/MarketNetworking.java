@@ -92,8 +92,8 @@ public final class MarketNetworking {
             if (line == null || line.offerId() == null) {
                 continue;
             }
-            int q = Math.max(1, Math.min(64, line.quantity()));
-            merged.merge(line.offerId(), q, (a, b) -> Math.min(64, a + b));
+            int q = Math.max(1, Math.min(4096, line.quantity()));
+            merged.merge(line.offerId(), q, (a, b) -> Math.min(4096, a + b));
             if (merged.size() >= 32) {
                 break;
             }
@@ -111,12 +111,10 @@ public final class MarketNetworking {
             if (offer.baseBuyPrice() <= 0 || offer.effectiveCooldownDays() > 0) {
                 continue;
             }
-            int qty = e.getValue();
-            total += offer.effectiveBuyPrice(state.getDailyDealBuyId(), hasVip) * qty;
-            for (int i = 0; i < qty; i++) {
-                goods.add(offer.createStack(level.getServer()));
-                itemCount++;
-            }
+            int qty = Math.min(e.getValue(), 64 * Math.max(1, offer.count()));
+            total += offer.buyCost(qty, state.getDailyDealBuyId(), hasVip);
+            goods.addAll(offer.createStacks(level.getServer(), qty));
+            itemCount += qty;
         }
         if (goods.isEmpty()) {
             Component msg = Component.translatable("message.roadside_market.cart_empty");
@@ -243,7 +241,11 @@ public final class MarketNetworking {
             return;
         }
         MarketOffer offer = offerOpt.get();
-        int qty = Math.max(1, Math.min(64, payload.quantity()));
+        if ("vending".equals(payload.sourceKey()) &&
+                (!com.fulloran.roadsidemarket.economy.VendingProducts.IDS.contains(offer.id()) || payload.actionType() != ACTION_BUY)) {
+            return;
+        }
+        int qty = Math.max(1, Math.min(4096, payload.quantity()));
 
         if (phoneOrder && payload.actionType() == ACTION_SELL) {
             Component msg = Component.translatable("message.roadside_market.phone_orders_only");
@@ -255,8 +257,9 @@ public final class MarketNetworking {
         int actionType = phoneOrder && payload.actionType() == ACTION_BUY ? ACTION_ORDER : payload.actionType();
         if (actionType == ACTION_BUY) {
             if (offer.baseBuyPrice() <= 0) return;
+            qty = Math.min(qty, 64 * Math.max(1, offer.count()));
             if (offer.effectiveCooldownDays() > 0) {
-                qty = 1;
+                qty = Math.min(qty, Math.max(1, offer.count()));
                 long rem = state.getRemainingCooldownDays(player.getUUID(), offer, today);
                 if (rem > 0) {
                     Component msg = Component.translatable("message.roadside_market.on_cooldown", rem);
@@ -266,7 +269,7 @@ public final class MarketNetworking {
                     return;
                 }
             }
-            int totalCost = offer.effectiveBuyPrice(state.getDailyDealBuyId(), hasVip) * qty;
+            int totalCost = offer.buyCost(qty, state.getDailyDealBuyId(), hasVip);
             if (!CurrencyHelper.consumeCoins(player, totalCost)) {
                 Component msg = Component.translatable("message.roadside_market.not_enough_coins", totalCost);
                 player.sendOverlayMessage(msg);
@@ -274,8 +277,8 @@ public final class MarketNetworking {
                 openCatalogScreen(player, payload.canTradeContext(), offer.category().id(), payload.sourceKey(), notice, false);
                 return;
             }
-            for (int i = 0; i < qty; i++) {
-                CurrencyHelper.giveItemOrDrop(player, offer.createStack(level.getServer()));
+            for (ItemStack stack : offer.createStacks(level.getServer(), qty)) {
+                CurrencyHelper.giveItemOrDrop(player, stack);
             }
             if (offer.effectiveCooldownDays() > 0) {
                 state.recordPurchase(player.getUUID(), offer.id(), today);
@@ -289,7 +292,10 @@ public final class MarketNetworking {
 
         } else if (payload.actionType() == ACTION_SELL) {
             if (offer.baseSellPrice() <= 0) return;
-            int requiredItems = offer.count() * qty;
+            qty = Math.min(qty, 64 * Math.max(1, offer.count()));
+            int earned = offer.sellEarn(qty, state.getDailyDealSellId());
+            if (earned <= 0) return;
+            int requiredItems = qty;
             if (!CurrencyHelper.consumeItems(player, offer.item(), requiredItems)) {
                 Component msg = Component.translatable("message.roadside_market.not_enough_items", requiredItems);
                 player.sendOverlayMessage(msg);
@@ -297,7 +303,6 @@ public final class MarketNetworking {
                 openCatalogScreen(player, payload.canTradeContext(), offer.category().id(), payload.sourceKey(), notice, false);
                 return;
             }
-            int earned = offer.effectiveSellPrice(state.getDailyDealSellId()) * qty;
             CurrencyHelper.giveCoins(player, earned);
             level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.85f, 1.25f);
             Component msg = Component.translatable("message.roadside_market.sold_success", earned);
@@ -307,8 +312,9 @@ public final class MarketNetworking {
 
         } else if (actionType == ACTION_ORDER) {
             if (!offer.orderable() || offer.baseBuyPrice() <= 0) return;
+            qty = Math.min(qty, 64 * Math.max(1, offer.count()));
             if (offer.effectiveCooldownDays() > 0) {
-                qty = 1;
+                qty = Math.min(qty, Math.max(1, offer.count()));
                 long rem = state.getRemainingCooldownDays(player.getUUID(), offer, today);
                 if (rem > 0) {
                     Component msg = Component.translatable("message.roadside_market.on_cooldown", rem);
@@ -318,8 +324,7 @@ public final class MarketNetworking {
                     return;
                 }
             }
-            int unitCost = offer.effectiveBuyPrice(state.getDailyDealBuyId(), hasVip);
-            int totalCost = unitCost * qty;
+            int totalCost = offer.buyCost(qty, state.getDailyDealBuyId(), hasVip);
             if (!CurrencyHelper.consumeCoins(player, totalCost)) {
                 Component msg = Component.translatable("message.roadside_market.not_enough_coins", totalCost);
                 player.sendOverlayMessage(msg);

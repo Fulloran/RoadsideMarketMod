@@ -18,6 +18,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Unit;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -25,6 +26,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.ShelfBlock;
@@ -41,7 +43,8 @@ import java.util.UUID;
 public final class MarketSecurityHandler {
     private static final int EMERGE_TICKS = 64;
     private static final double EMERGE_DEPTH = 1.8;
-    private static final String WARDEN_TAG = "roadside_market_warden";
+    public static final String WARDEN_TAG = "roadside_market_warden";
+    private static final int DIG_COOLDOWN_TICKS = 1200;
     private static final List<PendingRevenge> PENDING = new ArrayList<>();
 
     private MarketSecurityHandler() {
@@ -161,6 +164,8 @@ public final class MarketSecurityHandler {
 
         warden.snapTo(sx, sy - EMERGE_DEPTH, sz, faceYaw, 0.0f);
         warden.setYHeadRot(faceYaw);
+        // Без DIG_COOLDOWN активность DIG (приоритетнее FIGHT) перехватывает мозг Хранителя и он не атакует
+        keepWardenFighting(warden);
         warden.noPhysics = true;
         warden.setNoGravity(true);
         warden.setNoAi(true);
@@ -195,7 +200,7 @@ public final class MarketSecurityHandler {
         }
         boolean removedAny = false;
         for (Warden warden : level.getEntities(EntityTypes.WARDEN,
-                w -> isRevengeWarden(w) && w.isAlive() && !active.contains(w.getUUID()))) {
+                w -> isMarketWarden(w) && w.isAlive() && !active.contains(w.getUUID()))) {
             vanishWarden(level, warden);
             removedAny = true;
         }
@@ -204,13 +209,20 @@ public final class MarketSecurityHandler {
         }
     }
 
-    private static boolean isRevengeWarden(Warden warden) {
-        if (warden.entityTags().contains(WARDEN_TAG)) {
+    public static boolean isMarketWarden(Entity entity) {
+        if (entity == null) {
+            return false;
+        }
+        if (entity.entityTags().contains(WARDEN_TAG)) {
             return true;
         }
-        Component name = warden.getCustomName();
+        Component name = entity.getCustomName();
         return name != null && name.getContents() instanceof TranslatableContents tc
                 && "entity.roadside_market.market_warden".equals(tc.getKey());
+    }
+
+    private static void keepWardenFighting(Warden warden) {
+        warden.getBrain().setMemoryWithExpiry(MemoryModuleType.DIG_COOLDOWN, Unit.INSTANCE, DIG_COOLDOWN_TICKS);
     }
 
     private static void respawnGuardAtMarket(ServerLevel level) {
@@ -267,6 +279,7 @@ public final class MarketSecurityHandler {
                     warden.setYHeadRot(r.faceYaw);
                     warden.setNoAi(false);
                     warden.setPermanentlyInvulnerable(false);
+                    keepWardenFighting(warden);
                     warden.increaseAngerAt(offender, 150, true);
                     warden.setAttackTarget(offender);
                     warden.setTarget(offender);
@@ -355,9 +368,11 @@ public final class MarketSecurityHandler {
 
     private static void tickHunt(ServerLevel level, PendingRevenge r, Warden warden, ServerPlayer offender) {
         if (r.elapsed % 10 == 0) {
+            keepWardenFighting(warden);
             warden.increaseAngerAt(offender, 60, true);
             warden.setAttackTarget(offender);
             warden.setTarget(offender);
+            warden.getNavigation().moveTo(offender, 1.15);
         }
         r.elapsed++;
         if (warden.distanceToSqr(offender) > 80.0 * 80.0) {
