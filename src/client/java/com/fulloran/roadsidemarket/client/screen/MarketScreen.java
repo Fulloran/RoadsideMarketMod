@@ -471,6 +471,12 @@ public class MarketScreen extends Screen {
             if (row.cooldownDays() > 0) {
                 gui.text(this.font, Component.translatable("screen.roadside_market.days_short", row.cooldownDays()).getString(),
                         cx + 6, drawY + 62, 0xFFEF4444, false);
+            } else if (sellPrimary(row)) {
+                gui.text(this.font, "+" + row.sellPrice() + "C", cx + 6, drawY + 63, 0xFF10B981, false);
+                if (data.canTrade()) {
+                    drawChip(gui, cx + CARD_W - 48, drawY + 59, 42, 18,
+                            Component.translatable("screen.roadside_market.btn_sell").getString(), 0xFF0284C7, mouseX, mouseY);
+                }
             } else if (row.buyPrice() > 0) {
                 gui.text(this.font, row.buyPrice() + "C", cx + 6, drawY + 63, row.isDealBuy() ? 0xFFEF4444 : textPrimary, false);
                 if (data.canTrade()) {
@@ -533,6 +539,10 @@ public class MarketScreen extends Screen {
         return row.buyPrice() <= 0 && row.sellPrice() > 0;
     }
 
+    private boolean sellPrimary(OfferRow row) {
+        return row.offer().category() == MarketCategory.SELL_SURPLUS && row.sellPrice() > 0;
+    }
+
     private int ownedPieces(MarketOffer offer) {
         if (this.minecraft == null || this.minecraft.player == null) return 0;
         return CurrencyHelper.countMatchingItems(this.minecraft.player, offer.item());
@@ -591,6 +601,25 @@ public class MarketScreen extends Screen {
         this.toastAtMs = System.currentTimeMillis();
     }
 
+    private void confirmSell() {
+        OfferRow row = buyPopupRow;
+        if (row == null) return;
+        if (!data.canTrade()) {
+            closeBuyPopup();
+            showToast(Component.translatable("message.roadside_market.browse_only").getString(), 0xFFDC2626);
+            return;
+        }
+        int qty = buyPopupQty;
+        int earn = popupSellEarn(row, qty);
+        if (ownedPieces(row.offer()) < qty) {
+            showToast(Component.translatable("message.roadside_market.not_enough_items", qty).getString(), 0xFFDC2626);
+            return;
+        }
+        if (earn <= 0) return;
+        closeBuyPopup();
+        sendAction(MarketNetworking.ACTION_SELL, row.offer().id(), qty);
+    }
+
     private void confirmBuy() {
         OfferRow row = buyPopupRow;
         if (row == null) return;
@@ -600,15 +629,7 @@ public class MarketScreen extends Screen {
             return;
         }
         if (sellOnly(row)) {
-            int qty = buyPopupQty;
-            int earn = popupSellEarn(row, qty);
-            if (ownedPieces(row.offer()) < qty) {
-                showToast(Component.translatable("message.roadside_market.not_enough_items", qty).getString(), 0xFFDC2626);
-                return;
-            }
-            if (earn <= 0) return;
-            closeBuyPopup();
-            sendAction(MarketNetworking.ACTION_SELL, row.offer().id(), qty);
+            confirmSell();
             return;
         }
         if (row.cooldownDays() > 0 || row.buyPrice() <= 0) return;
@@ -713,21 +734,29 @@ public class MarketScreen extends Screen {
         }
         MarketOffer offer = row.offer();
         boolean sellOnlyRow = sellOnly(row);
-        if (offer.count() > 1 && !sellOnlyRow) {
+        boolean sellRow = sellOnlyRow || sellPrimary(row);
+        if (offer.count() > 1 && !sellRow) {
             lines.add(Component.translatable("screen.roadside_market.detail_split", offer.count()).getString());
         }
         if (offer.effectiveCooldownDays() > 0) {
             lines.add(Component.translatable("screen.roadside_market.limit_days", offer.effectiveCooldownDays()).getString());
         }
-        if (sellOnlyRow) {
-            if (offer.count() == 1) {
+        if (sellRow) {
+            if (offer.count() > 1) {
+                lines.add(Component.translatable("screen.roadside_market.sell_unit_multi", row.sellPrice(), offer.count()).getString());
+            } else if (sellOnlyRow) {
                 lines.add(Component.translatable("screen.roadside_market.detail_sell_only", row.sellPrice()).getString());
+            } else {
+                lines.add(Component.translatable("screen.roadside_market.sell_tag", row.sellPrice()).getString());
             }
             lines.add(Component.translatable("screen.roadside_market.detail_owned", ownedPieces(offer)).getString());
-        } else if ("phone".equals(data.sourceKey())) {
-            lines.add(Component.translatable("screen.roadside_market.detail_phone").getString());
-        } else if (canAddToCart(row)) {
-            lines.add(Component.translatable("screen.roadside_market.detail_cart_ok").getString());
+        }
+        if (!sellOnlyRow) {
+            if ("phone".equals(data.sourceKey())) {
+                lines.add(Component.translatable("screen.roadside_market.detail_phone").getString());
+            } else if (canAddToCart(row)) {
+                lines.add(Component.translatable("screen.roadside_market.detail_cart_ok").getString());
+            }
         }
         return lines.size() > 5 ? new ArrayList<>(lines.subList(0, 5)) : lines;
     }
@@ -812,31 +841,57 @@ public class MarketScreen extends Screen {
                 maxSel ? 0xFF0284C7 : 0xFF475569, true, mouseX, mouseY);
 
         // Total line
-        int total = sellOnly(row) ? popupSellEarn(row, buyPopupQty) : popupBuyCost(row, buyPopupQty);
-        boolean affordable = total <= liveCoins();
-        String totalText = sellOnly(row)
-                ? Component.translatable("screen.roadside_market.sell_tag", total).getString()
-                : Component.translatable("screen.roadside_market.buy_total", total).getString();
-        int totalColor = sellOnly(row) ? (total > 0 ? 0xFF0284C7 : 0xFFEF4444)
-                : (affordable ? 0xFF16A34A : 0xFFEF4444);
+        int buyTotal = popupBuyCost(row, buyPopupQty);
+        int sellTotal = popupSellEarn(row, buyPopupQty);
+        boolean affordable = buyTotal <= liveCoins();
+        int total;
+        String totalText;
+        int totalColor;
+        if (sellOnly(row)) {
+            total = sellTotal;
+            totalText = Component.translatable("screen.roadside_market.sell_tag", total).getString();
+            totalColor = total > 0 ? 0xFF0284C7 : 0xFFEF4444;
+        } else if (sellPrimary(row)) {
+            totalText = Component.translatable("screen.roadside_market.buy_total_sell", buyTotal, sellTotal).getString();
+            totalColor = affordable ? 0xFF16A34A : 0xFFEF4444;
+        } else {
+            total = buyTotal;
+            totalText = Component.translatable("screen.roadside_market.buy_total", total).getString();
+            totalColor = affordable ? 0xFF16A34A : 0xFFEF4444;
+        }
         gui.centeredText(this.font, totalText, px + POPUP_W / 2, py + 178, totalColor);
 
         // Action buttons
         int btnY = py + 200;
         if (sellOnly(row)) {
             drawButton(gui, px + 14, btnY, 92, 24, Component.translatable("screen.roadside_market.detail_sell").getString(),
-                    0xFF0284C7, data.canTrade() && ownedPieces(row.offer()) >= buyPopupQty && total > 0, mouseX, mouseY);
+                    0xFF0284C7, data.canTrade() && !"phone".equals(data.sourceKey())
+                            && ownedPieces(row.offer()) >= buyPopupQty && sellTotal > 0, mouseX, mouseY);
             drawButton(gui, px + 114, btnY, 92, 24, Component.translatable("screen.roadside_market.detail_add_cart").getString(),
                     0xFF0EA5E9, false, mouseX, mouseY);
+            drawButton(gui, px + 214, btnY, 92, 24, Component.translatable("screen.roadside_market.detail_close").getString(),
+                    0xFF475569, true, mouseX, mouseY);
+        } else if (sellPrimary(row)) {
+            boolean canBuy = data.canTrade() && row.cooldownDays() == 0 && row.buyPrice() > 0 && affordable;
+            boolean canSell = data.canTrade() && !"phone".equals(data.sourceKey())
+                    && ownedPieces(row.offer()) >= buyPopupQty && sellTotal > 0;
+            drawButton(gui, px + 11, btnY, 70, 24, Component.translatable("screen.roadside_market.buy_confirm").getString(),
+                    0xFF16A34A, canBuy, mouseX, mouseY);
+            drawButton(gui, px + 87, btnY, 70, 24, Component.translatable("screen.roadside_market.detail_sell").getString(),
+                    0xFF0284C7, canSell, mouseX, mouseY);
+            drawButton(gui, px + 163, btnY, 70, 24, Component.translatable("screen.roadside_market.detail_add_cart").getString(),
+                    0xFF0EA5E9, canAddToCart(row), mouseX, mouseY);
+            drawButton(gui, px + 239, btnY, 70, 24, Component.translatable("screen.roadside_market.detail_close").getString(),
+                    0xFF475569, true, mouseX, mouseY);
         } else {
             boolean canBuy = data.canTrade() && row.cooldownDays() == 0 && row.buyPrice() > 0 && affordable;
             drawButton(gui, px + 14, btnY, 92, 24, Component.translatable("screen.roadside_market.buy_confirm").getString(),
                     0xFF16A34A, canBuy, mouseX, mouseY);
             drawButton(gui, px + 114, btnY, 92, 24, Component.translatable("screen.roadside_market.detail_add_cart").getString(),
                     0xFF0284C7, canAddToCart(row), mouseX, mouseY);
+            drawButton(gui, px + 214, btnY, 92, 24, Component.translatable("screen.roadside_market.detail_close").getString(),
+                    0xFF475569, true, mouseX, mouseY);
         }
-        drawButton(gui, px + 214, btnY, 92, 24, Component.translatable("screen.roadside_market.detail_close").getString(),
-                0xFF475569, true, mouseX, mouseY);
     }
 
     private void renderCart(GuiGraphicsExtractor gui, int mainX, int gridY, int mainW, int mouseX, int mouseY,
@@ -952,6 +1007,40 @@ public class MarketScreen extends Screen {
         }
 
         int btnY = py + 200;
+        OfferRow row = buyPopupRow;
+        if (row == null) return;
+        if (sellOnly(row)) {
+            if (hit(mx, my, px + 14, btnY, 92, 24)) {
+                confirmSell();
+                return;
+            }
+            if (hit(mx, my, px + 114, btnY, 92, 24)) {
+                addToCartFromDetail();
+                return;
+            }
+            if (hit(mx, my, px + 214, btnY, 92, 24)) {
+                closeBuyPopup();
+            }
+            return;
+        }
+        if (sellPrimary(row)) {
+            if (hit(mx, my, px + 11, btnY, 70, 24)) {
+                confirmBuy();
+                return;
+            }
+            if (hit(mx, my, px + 87, btnY, 70, 24)) {
+                confirmSell();
+                return;
+            }
+            if (hit(mx, my, px + 163, btnY, 70, 24)) {
+                addToCartFromDetail();
+                return;
+            }
+            if (hit(mx, my, px + 239, btnY, 70, 24)) {
+                closeBuyPopup();
+            }
+            return;
+        }
         if (hit(mx, my, px + 14, btnY, 92, 24)) {
             confirmBuy();
             return;
@@ -1175,7 +1264,8 @@ public class MarketScreen extends Screen {
         int cx = mainX + col * (CARD_W + CARD_GAP);
         int cy = gridY + rowIdx * rowPitch - scrollPx;
         boolean sellChip = mx >= cx + CARD_W - 48 && mx <= cx + CARD_W - 6 && my >= cy + 59 && my <= cy + 77;
-        if (sellChip && data.canTrade() && row.cooldownDays() == 0 && sellOnly(row)) {
+        if (sellChip && data.canTrade() && !"phone".equals(data.sourceKey())
+                && row.cooldownDays() == 0 && (sellOnly(row) || sellPrimary(row))) {
             sendAction(MarketNetworking.ACTION_SELL, row.offer().id(), Math.max(1, row.offer().count()));
             return true;
         }

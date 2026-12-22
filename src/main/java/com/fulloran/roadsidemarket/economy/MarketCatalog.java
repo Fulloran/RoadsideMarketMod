@@ -379,25 +379,25 @@ public final class MarketCatalog {
         reg("nether_star", Items.NETHER_STAR, 1, MarketCategory.RARE_ITEMS, 420, 0, 8, true, true);
         reg("dragon_egg", Items.DRAGON_EGG, 1, MarketCategory.RARE_ITEMS, 800, 0, 10, true, true);
 
-        // --- Surplus Sell-Back ---
-        reg("sell_cobblestone", Items.COBBLESTONE, 64, MarketCategory.SELL_SURPLUS, 0, 4, 0, false, false);
-        reg("sell_dirt", Items.DIRT, 64, MarketCategory.SELL_SURPLUS, 0, 2, 0, false, false);
-        reg("sell_gravel", Items.GRAVEL, 64, MarketCategory.SELL_SURPLUS, 0, 2, 0, false, false);
-        reg("sell_sand", Items.SAND, 64, MarketCategory.SELL_SURPLUS, 0, 3, 0, false, false);
-        reg("sell_rotten_flesh", Items.ROTTEN_FLESH, 16, MarketCategory.SELL_SURPLUS, 0, 3, 0, false, false);
-        reg("sell_bone", Items.BONE, 16, MarketCategory.SELL_SURPLUS, 0, 4, 0, false, false);
-        reg("sell_string", Items.STRING, 16, MarketCategory.SELL_SURPLUS, 0, 4, 0, false, false);
-        reg("sell_gunpowder", Items.GUNPOWDER, 8, MarketCategory.SELL_SURPLUS, 0, 6, 0, false, false);
-        reg("sell_wheat", Items.WHEAT, 16, MarketCategory.SELL_SURPLUS, 0, 5, 0, false, false);
-        reg("sell_oak_log", Items.OAK_LOG, 16, MarketCategory.SELL_SURPLUS, 0, 6, 0, false, false);
-        reg("sell_cherry_log", Items.CHERRY_LOG, 16, MarketCategory.SELL_SURPLUS, 0, 6, 0, false, false);
-        reg("sell_flint", Items.FLINT, 32, MarketCategory.SELL_SURPLUS, 0, 3, 0, false, false);
-        reg("sell_iron_nugget", Items.IRON_NUGGET, 32, MarketCategory.SELL_SURPLUS, 0, 3, 0, false, false);
-        reg("sell_gold_nugget", Items.GOLD_NUGGET, 16, MarketCategory.SELL_SURPLUS, 0, 5, 0, false, false);
-        reg("sell_leather", Items.LEATHER, 16, MarketCategory.SELL_SURPLUS, 0, 5, 0, false, false);
-        reg("sell_feather", Items.FEATHER, 16, MarketCategory.SELL_SURPLUS, 0, 4, 0, false, false);
-        reg("sell_egg", Items.EGG, 16, MarketCategory.SELL_SURPLUS, 0, 4, 0, false, false);
-        reg("sell_ink_sac", Items.INK_SAC, 16, MarketCategory.SELL_SURPLUS, 0, 4, 0, false, false);
+        // --- Surplus Sell-Back (also buyable) ---
+        reg("sell_cobblestone", Items.COBBLESTONE, 64, MarketCategory.SELL_SURPLUS, 8, 4, 0, true, false);
+        reg("sell_dirt", Items.DIRT, 64, MarketCategory.SELL_SURPLUS, 4, 2, 0, true, false);
+        reg("sell_gravel", Items.GRAVEL, 64, MarketCategory.SELL_SURPLUS, 4, 2, 0, true, false);
+        reg("sell_sand", Items.SAND, 64, MarketCategory.SELL_SURPLUS, 6, 3, 0, true, false);
+        reg("sell_rotten_flesh", Items.ROTTEN_FLESH, 16, MarketCategory.SELL_SURPLUS, 6, 3, 0, true, false);
+        reg("sell_bone", Items.BONE, 16, MarketCategory.SELL_SURPLUS, 8, 4, 0, true, false);
+        reg("sell_string", Items.STRING, 16, MarketCategory.SELL_SURPLUS, 8, 4, 0, true, false);
+        reg("sell_gunpowder", Items.GUNPOWDER, 8, MarketCategory.SELL_SURPLUS, 12, 6, 0, true, false);
+        reg("sell_wheat", Items.WHEAT, 16, MarketCategory.SELL_SURPLUS, 10, 5, 0, true, false);
+        reg("sell_oak_log", Items.OAK_LOG, 16, MarketCategory.SELL_SURPLUS, 12, 6, 0, true, false);
+        reg("sell_cherry_log", Items.CHERRY_LOG, 16, MarketCategory.SELL_SURPLUS, 12, 6, 0, true, false);
+        reg("sell_flint", Items.FLINT, 32, MarketCategory.SELL_SURPLUS, 6, 3, 0, true, false);
+        reg("sell_iron_nugget", Items.IRON_NUGGET, 32, MarketCategory.SELL_SURPLUS, 6, 3, 0, true, false);
+        reg("sell_gold_nugget", Items.GOLD_NUGGET, 16, MarketCategory.SELL_SURPLUS, 10, 5, 0, true, false);
+        reg("sell_leather", Items.LEATHER, 16, MarketCategory.SELL_SURPLUS, 10, 5, 0, true, false);
+        reg("sell_feather", Items.FEATHER, 16, MarketCategory.SELL_SURPLUS, 8, 4, 0, true, false);
+        reg("sell_egg", Items.EGG, 16, MarketCategory.SELL_SURPLUS, 8, 4, 0, true, false);
+        reg("sell_ink_sac", Items.INK_SAC, 16, MarketCategory.SELL_SURPLUS, 8, 4, 0, true, false);
 
         // --- Extended assortment: every concrete, dye, wool and carpet colour ---
         for (DyeColor dye : DyeColor.values()) {

@@ -79,6 +79,7 @@
   "screen.roadside_market.buy_title": "Buy",
   "screen.roadside_market.buy_unit_multi": "Price: %s C for %s pcs",
   "screen.roadside_market.buy_total": "Total: %s C",
+  "screen.roadside_market.buy_total_sell": "Total: %s C | Sell: +%s C",
   "screen.roadside_market.buy_confirm": "Buy",
   "screen.roadside_market.buy_cancel": "Cancel",
   "screen.roadside_market.buy_max": "Max",

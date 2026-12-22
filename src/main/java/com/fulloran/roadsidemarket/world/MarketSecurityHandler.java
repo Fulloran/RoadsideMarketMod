@@ -1,9 +1,11 @@
 package com.fulloran.roadsidemarket.world;
 
+import com.fulloran.roadsidemarket.block.entity.ParcelCrateBlockEntity;
 import com.fulloran.roadsidemarket.economy.MarketWorldState;
 import com.fulloran.roadsidemarket.entity.DepartmentVendorEntity;
 import com.fulloran.roadsidemarket.entity.MarketGuardGolemEntity;
 import com.fulloran.roadsidemarket.entity.MobileSupplierEntity;
+import com.fulloran.roadsidemarket.registry.ModBlocks;
 import com.fulloran.roadsidemarket.registry.ModEntities;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
@@ -26,14 +28,21 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ShelfBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
@@ -43,11 +52,46 @@ import java.util.UUID;
 public final class MarketSecurityHandler {
     private static final int EMERGE_TICKS = 64;
     private static final double EMERGE_DEPTH = 1.8;
+    public static final int MAX_GUARDS = 2;
+    private static final int GUARD_WALL_MARGIN = 2;
     public static final String WARDEN_TAG = "roadside_market_warden";
     private static final int DIG_COOLDOWN_TICKS = 1200;
     private static final List<PendingRevenge> PENDING = new ArrayList<>();
+    private static final List<PendingPlacement> PENDING_PLACEMENTS = new ArrayList<>();
+    private static final Set<Block> MARKET_STRUCTURE_BLOCKS = Set.of(
+            Blocks.POLISHED_DEEPSLATE, Blocks.DEEPSLATE_TILES, Blocks.POLISHED_ANDESITE, Blocks.SMOOTH_STONE,
+            Blocks.DYED_TERRACOTTA.cyan(), Blocks.CONCRETE.cyan(), Blocks.CONCRETE.white(),
+            Blocks.CONCRETE.yellow(), Blocks.CONCRETE.black(), Blocks.STAINED_GLASS.lightBlue(),
+            Blocks.SPRUCE_PLANKS, Blocks.SPRUCE_SHELF, Blocks.SPRUCE_SLAB, Blocks.STRIPPED_SPRUCE_LOG,
+            Blocks.GLASS, Blocks.WOOL.white(), Blocks.WOOL.yellow(), Blocks.CARPET.cyan(),
+            Blocks.VERDANT_FROGLIGHT, Blocks.OCHRE_FROGLIGHT, Blocks.PEARLESCENT_FROGLIGHT,
+            Blocks.CORNFLOWER, Blocks.POPPY, Blocks.DANDELION, Blocks.BLUE_ORCHID,
+            Blocks.AZURE_BLUET, Blocks.OXEYE_DAISY, Blocks.POTTED_FLOWERING_AZALEA,
+            Blocks.PUMPKIN, Blocks.HONEY_BLOCK,
+            Blocks.COBBLESTONE, Blocks.DIRT, Blocks.GRASS_BLOCK, Blocks.GRAVEL, Blocks.SAND,
+            Blocks.RED_SAND, Blocks.STONE, Blocks.ANDESITE, Blocks.DIORITE,
+            Blocks.GRANITE, Blocks.TUFF, Blocks.DEEPSLATE, Blocks.CALCITE, Blocks.CLAY, Blocks.MUD,
+            Blocks.MOSS_BLOCK, Blocks.ICE, Blocks.SNOW, Blocks.SNOW_BLOCK, Blocks.POWDER_SNOW,
+            Blocks.SANDSTONE, Blocks.RED_SANDSTONE, Blocks.BIRCH_PLANKS, Blocks.NETHER_BRICKS,
+            Blocks.RED_NETHER_BRICKS, Blocks.SMOOTH_QUARTZ, Blocks.DYED_TERRACOTTA.red(),
+            ModBlocks.VENDING_MACHINE, ModBlocks.ORDER_TERMINAL, ModBlocks.DELIVERY_MAILBOX,
+            ModBlocks.PARCEL_CRATE, ModBlocks.MARKET_DISPLAY_COUNTER, ModBlocks.MARKET_SIGN);
 
     private MarketSecurityHandler() {
+    }
+
+    private static final class PendingPlacement {
+        final ServerLevel level;
+        final BlockPos pos;
+        final Block expected;
+        final int createdAtTick;
+
+        PendingPlacement(ServerLevel level, BlockPos pos, Block expected, int createdAtTick) {
+            this.level = level;
+            this.pos = pos;
+            this.expected = expected;
+            this.createdAtTick = createdAtTick;
+        }
     }
 
     private static final class PendingRevenge {
@@ -84,6 +128,13 @@ public final class MarketSecurityHandler {
             if (level instanceof ServerLevel sl && !player.isCreative()) {
                 MarketWorldState data = MarketWorldState.get(sl);
                 if (data.isInSecurityZone(pos)) {
+                    if (data.isPlayerPlacedBlock(pos)) {
+                        data.unmarkPlayerPlacedBlock(pos);
+                        return true;
+                    }
+                    if (isRemovableForeignBlock(sl, pos, state)) {
+                        return true;
+                    }
                     player.sendOverlayMessage(Component.translatable("message.roadside_market.security_zone_block"));
                     sl.playSound(null, pos, SoundEvents.IRON_GOLEM_HURT, SoundSource.BLOCKS, 0.7f, 0.8f);
                     alertOrSpawnSecurity(sl, pos, player);
@@ -93,14 +144,23 @@ public final class MarketSecurityHandler {
             return true;
         });
 
-        // Shop shelves are display-only: the goods on them cannot be taken or swapped
+        // Shop shelves are display-only; remember blocks players place in the zone so they can remove them
         UseBlockCallback.EVENT.register((player, level, hand, hitResult) -> {
             if (level instanceof ServerLevel sl) {
+                MarketWorldState data = MarketWorldState.get(sl);
                 BlockPos pos = hitResult.getBlockPos();
-                if (sl.getBlockState(pos).getBlock() instanceof ShelfBlock
-                        && MarketWorldState.get(sl).isInSecurityZone(pos)) {
+                BlockState clicked = sl.getBlockState(pos);
+                if (clicked.getBlock() instanceof ShelfBlock && data.isInSecurityZone(pos)) {
                     player.sendOverlayMessage(Component.translatable("message.roadside_market.shelf_locked"));
                     return InteractionResult.FAIL;
+                }
+                ItemStack held = player.getItemInHand(hand);
+                if (held.getItem() instanceof BlockItem blockItem) {
+                    BlockPos placePos = clicked.canBeReplaced() ? pos : pos.relative(hitResult.getDirection());
+                    if (data.isInSecurityZone(placePos) && sl.getBlockState(placePos).canBeReplaced()) {
+                        PENDING_PLACEMENTS.add(new PendingPlacement(sl, placePos.immutable(), blockItem.getBlock(),
+                                sl.getServer().getTickCount()));
+                    }
                 }
             }
             return InteractionResult.PASS;
@@ -136,6 +196,14 @@ public final class MarketSecurityHandler {
             }
             beginRevenge(sl, guard, offender);
         });
+    }
+
+    private static boolean isRemovableForeignBlock(ServerLevel level, BlockPos pos, BlockState state) {
+        Block block = state.getBlock();
+        if (block == ModBlocks.PARCEL_CRATE) {
+            return !(level.getBlockEntity(pos) instanceof ParcelCrateBlockEntity be) || be.getContents().isEmpty();
+        }
+        return !MARKET_STRUCTURE_BLOCKS.contains(block);
     }
 
     private static Player resolveKiller(DamageSource source) {
@@ -191,6 +259,83 @@ public final class MarketSecurityHandler {
     /** Clears revenge wardens left over from a previous session (their revenge state lives only in memory). */
     public static void onPlayerJoin(ServerLevel level) {
         cleanupOrphanWardens(level);
+        enforceGuardLimit(level);
+    }
+
+    public static void enforceGuardLimit(ServerLevel level) {
+        List<MarketGuardGolemEntity> guards = new ArrayList<>(level.getEntities(ModEntities.MARKET_GUARD_GOLEM,
+                g -> g.isAlive()));
+        if (guards.size() <= MAX_GUARDS) {
+            return;
+        }
+        BlockPos center = marketCenter(level);
+        double cx = center.getX() + 0.5;
+        double cy = center.getY();
+        double cz = center.getZ() + 0.5;
+        guards.sort(Comparator.comparingDouble(g -> g.distanceToSqr(cx, cy, cz)));
+        for (int i = MAX_GUARDS; i < guards.size(); i++) {
+            MarketGuardGolemEntity extra = guards.get(i);
+            level.sendParticles(ParticleTypes.CLOUD, extra.getX(), extra.getY() + 0.9, extra.getZ(),
+                    12, 0.4, 0.6, 0.4, 0.02);
+            extra.discard();
+        }
+    }
+
+    private static BlockPos marketCenter(ServerLevel level) {
+        MarketWorldState state = MarketWorldState.get(level);
+        return state.getStartMarketZone()
+                .map(zone -> new BlockPos((zone.minX() + zone.maxX()) / 2, zone.minY() + 1,
+                        (zone.minZ() + zone.maxZ()) / 2))
+                .orElseGet(() -> state.getStartMarketSpawn().orElse(new BlockPos(0, 64, 0)));
+    }
+
+    /** Finds a free standable floor spot inside the market, as close to {@code preferred} as possible. */
+    public static BlockPos findFreeGuardSpot(ServerLevel level, BlockPos preferred, Entity ignore) {
+        MarketWorldState.SecurityZone zone = MarketWorldState.get(level).getStartMarketZone().orElse(null);
+        if (zone == null) {
+            return isGuardSpotFree(level, preferred, ignore) ? preferred : findSafeSpotNear(level, preferred);
+        }
+        int y = zone.minY() + 1;
+        int minX = zone.minX() + GUARD_WALL_MARGIN;
+        int maxX = zone.maxX() - GUARD_WALL_MARGIN;
+        int minZ = zone.minZ() + GUARD_WALL_MARGIN;
+        int maxZ = zone.maxZ() - GUARD_WALL_MARGIN;
+        if (minX > maxX || minZ > maxZ) {
+            minX = zone.minX() + 1;
+            maxX = zone.maxX() - 1;
+            minZ = zone.minZ() + 1;
+            maxZ = zone.maxZ() - 1;
+        }
+        BlockPos best = null;
+        double bestDist = Double.MAX_VALUE;
+        double px = preferred.getX() + 0.5;
+        double pz = preferred.getZ() + 0.5;
+        for (int x = minX; x <= maxX; x++) {
+            for (int z = minZ; z <= maxZ; z++) {
+                double dx = x + 0.5 - px;
+                double dz = z + 0.5 - pz;
+                double dist = dx * dx + dz * dz;
+                if (dist >= bestDist) {
+                    continue;
+                }
+                BlockPos candidate = new BlockPos(x, y, z);
+                if (isGuardSpotFree(level, candidate, ignore)) {
+                    best = candidate;
+                    bestDist = dist;
+                }
+            }
+        }
+        return best != null ? best : findSafeSpotNear(level, preferred);
+    }
+
+    private static boolean isGuardSpotFree(ServerLevel level, BlockPos pos, Entity ignore) {
+        if (!isStandable(level, pos) || !level.getBlockState(pos.above(2)).isAir()) {
+            return false;
+        }
+        AABB area = new AABB(pos).inflate(0.75, 0.0, 0.75);
+        List<LivingEntity> occupied = level.getEntitiesOfClass(LivingEntity.class, area,
+                e -> e != ignore && e.isAlive() && !e.isSpectator());
+        return occupied.isEmpty();
     }
 
     private static void cleanupOrphanWardens(ServerLevel level) {
@@ -236,9 +381,24 @@ public final class MarketSecurityHandler {
     }
 
     public static void tick(MinecraftServer server) {
+        if (!PENDING_PLACEMENTS.isEmpty()) {
+            int now = server.getTickCount();
+            Iterator<PendingPlacement> pit = PENDING_PLACEMENTS.iterator();
+            while (pit.hasNext()) {
+                PendingPlacement pending = pit.next();
+                if (pending.createdAtTick >= now) {
+                    continue;
+                }
+                pit.remove();
+                if (pending.level.getBlockState(pending.pos).is(pending.expected)) {
+                    MarketWorldState.get(pending.level).markPlayerPlacedBlock(pending.pos);
+                }
+            }
+        }
         if (server.getTickCount() % 40 == 0) {
             for (ServerLevel lvl : server.getAllLevels()) {
                 cleanupOrphanWardens(lvl);
+                enforceGuardLimit(lvl);
             }
         }
         if (PENDING.isEmpty()) {
@@ -418,12 +578,11 @@ public final class MarketSecurityHandler {
     }
 
     private static void respawnGuard(ServerLevel level, BlockPos home) {
-        BlockPos spot = isStandable(level, home) ? home : findSafeSpotNear(level, home);
-        for (MarketGuardGolemEntity existing : level.getEntitiesOfClass(MarketGuardGolemEntity.class, new AABB(spot).inflate(8.0))) {
-            if (existing.isAlive()) {
-                return;
-            }
+        enforceGuardLimit(level);
+        if (level.getEntities(ModEntities.MARKET_GUARD_GOLEM, g -> g.isAlive()).size() >= MAX_GUARDS) {
+            return;
         }
+        BlockPos spot = findFreeGuardSpot(level, home, null);
         MarketGuardGolemEntity guard = ModEntities.MARKET_GUARD_GOLEM.create(level, EntitySpawnReason.REINFORCEMENT);
         if (guard == null) {
             return;
@@ -440,13 +599,16 @@ public final class MarketSecurityHandler {
         AABB search = new AABB(nearPos).inflate(28.0);
         List<MarketGuardGolemEntity> guards = level.getEntitiesOfClass(MarketGuardGolemEntity.class, search);
         if (guards.isEmpty()) {
-            MarketGuardGolemEntity guard = ModEntities.MARKET_GUARD_GOLEM.create(level, EntitySpawnReason.REINFORCEMENT);
-            if (guard != null) {
-                BlockPos spawnPos = findSafeSpotNear(level, nearPos);
-                guard.setPos(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5);
-                guard.setHomePos(spawnPos);
-                guard.setTarget(offender);
-                level.addFreshEntity(guard);
+            enforceGuardLimit(level);
+            if (level.getEntities(ModEntities.MARKET_GUARD_GOLEM, g -> g.isAlive()).size() < MAX_GUARDS) {
+                MarketGuardGolemEntity guard = ModEntities.MARKET_GUARD_GOLEM.create(level, EntitySpawnReason.REINFORCEMENT);
+                if (guard != null) {
+                    BlockPos spawnPos = findFreeGuardSpot(level, nearPos, null);
+                    guard.setPos(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5);
+                    guard.setHomePos(spawnPos);
+                    guard.setTarget(offender);
+                    level.addFreshEntity(guard);
+                }
             }
         } else {
             for (MarketGuardGolemEntity guard : guards) {

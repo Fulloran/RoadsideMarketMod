@@ -50,6 +50,7 @@ public class VendingScreen extends Screen {
             gui.fill(x, y, x + 148, y + 32, hover ? 0xFF344860 : 0xFF243246);
             gui.outline(x, y, 148, 32, 0xFF475569);
             gui.item(stack, x + 5, y + 8);
+            if (hover) gui.setTooltipForNextFrame(font, stack, mx, my);
             String name = font.plainSubstrByWidth(stack.getHoverName().getString(), 121);
             gui.text(font, name, x + 26, y + 5, 0xFFFFFFFF, false);
             int price = offer.effectiveBuyPrice(data.dailyDealBuyId(), data.hasVipCard());
@@ -63,6 +64,11 @@ public class VendingScreen extends Screen {
     }
 
     @Override
+    public boolean isPauseScreen() {
+        return false;
+    }
+
+    @Override
     public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
         if (event.isEscape() || (minecraft != null && minecraft.options.keyInventory.matches(event))) {
             onClose();
@@ -73,7 +79,7 @@ public class VendingScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() != 0) return super.mouseClicked(event, doubleClick);
+        if (event.button() != 1) return super.mouseClicked(event, doubleClick);
         double x = event.x() - left, y = event.y() - top;
         if (x >= W - 24 && y >= 0 && y < 28) {
             onClose();

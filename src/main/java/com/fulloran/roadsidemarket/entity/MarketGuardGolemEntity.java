@@ -16,6 +16,8 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 public class MarketGuardGolemEntity extends IronGolem {
+    private static final double MAX_HOME_DISTANCE = 20.0;
+    private static final double MAX_HOME_DISTANCE_SQR = MAX_HOME_DISTANCE * MAX_HOME_DISTANCE;
     private BlockPos homePos;
 
     public MarketGuardGolemEntity(EntityType<? extends IronGolem> entityType, Level level) {
@@ -47,6 +49,23 @@ public class MarketGuardGolemEntity extends IronGolem {
     public void tick() {
         if (homePos == null && !level().isClientSide() && onGround()) {
             homePos = blockPosition();
+        }
+        if (!level().isClientSide() && homePos != null && level() instanceof ServerLevel serverLevel) {
+            double hx = homePos.getX() + 0.5;
+            double hy = homePos.getY();
+            double hz = homePos.getZ() + 0.5;
+            LivingEntity target = getTarget();
+            if (target != null && target.distanceToSqr(hx, hy, hz) > MAX_HOME_DISTANCE_SQR) {
+                setTarget(null);
+                getNavigation().stop();
+            }
+            if (distanceToSqr(hx, hy, hz) > MAX_HOME_DISTANCE_SQR) {
+                setTarget(null);
+                getNavigation().stop();
+                setDeltaMovement(0.0, 0.0, 0.0);
+                BlockPos spot = MarketSecurityHandler.findFreeGuardSpot(serverLevel, homePos, this);
+                setPos(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5);
+            }
         }
         super.tick();
     }

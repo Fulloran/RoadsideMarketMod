@@ -72,6 +72,14 @@ public class MarketWorldState extends SavedData {
         }
     }
 
+    public record PlacedBlockPos(int x, int y, int z) {
+        public static final Codec<PlacedBlockPos> CODEC = RecordCodecBuilder.create(inst -> inst.group(
+                Codec.INT.fieldOf("x").forGetter(PlacedBlockPos::x),
+                Codec.INT.fieldOf("y").forGetter(PlacedBlockPos::y),
+                Codec.INT.fieldOf("z").forGetter(PlacedBlockPos::z)
+        ).apply(inst, PlacedBlockPos::new));
+    }
+
     public record CooldownEntry(String key, long lastDay) {
         public static final Codec<CooldownEntry> CODEC = RecordCodecBuilder.create(inst -> inst.group(
                 Codec.STRING.fieldOf("key").forGetter(CooldownEntry::key),
@@ -92,7 +100,11 @@ public class MarketWorldState extends SavedData {
             Codec.BOOL.optionalFieldOf("designs_swapped", false).forGetter(s -> s.designsSwapped),
             Codec.BOOL.optionalFieldOf("single_shop", false).forGetter(s -> s.singleShopLayout),
             Codec.BOOL.optionalFieldOf("shop_refreshed", false).forGetter(s -> s.shopRefreshed),
-            Codec.BOOL.optionalFieldOf("surroundings_cleared", false).forGetter(s -> s.surroundingsCleared)
+            Codec.BOOL.optionalFieldOf("surroundings_cleared", false).forGetter(s -> s.surroundingsCleared),
+            PlacedBlockPos.CODEC.listOf().optionalFieldOf("player_placed_blocks", List.of())
+                    .forGetter(s -> s.playerPlacedBlocks.stream()
+                            .map(p -> new PlacedBlockPos(p.getX(), p.getY(), p.getZ()))
+                            .toList())
     ).apply(inst, MarketWorldState::new));
 
     public static final SavedDataType<MarketWorldState> TYPE = new SavedDataType<>(
@@ -115,6 +127,7 @@ public class MarketWorldState extends SavedData {
     private boolean singleShopLayout = false;
     private boolean shopRefreshed = false;
     private boolean surroundingsCleared = false;
+    private final Set<BlockPos> playerPlacedBlocks = new HashSet<>();
 
     public static final int CLASSIC_SPAN_X = 30;
     public static final int CLASSIC_SPAN_Z = 20;
@@ -128,7 +141,7 @@ public class MarketWorldState extends SavedData {
                             List<DeliveryOrder> orders, List<MailboxLocation> mailboxes,
                             List<CooldownEntry> cooldownEntries, boolean startMarketSpawned, boolean newShopBuilt,
                             boolean designsSwapped, boolean singleShopLayout, boolean shopRefreshed,
-                            boolean surroundingsCleared) {
+                            boolean surroundingsCleared, List<PlacedBlockPos> playerPlacedBlocks) {
         this.securityZones.addAll(zones);
         this.dealDay = dealDay;
         this.dailyDealBuyId = buyId;
@@ -144,6 +157,25 @@ public class MarketWorldState extends SavedData {
         this.singleShopLayout = singleShopLayout;
         this.shopRefreshed = shopRefreshed;
         this.surroundingsCleared = surroundingsCleared;
+        for (PlacedBlockPos p : playerPlacedBlocks) {
+            this.playerPlacedBlocks.add(new BlockPos(p.x(), p.y(), p.z()));
+        }
+    }
+
+    public boolean isPlayerPlacedBlock(BlockPos pos) {
+        return playerPlacedBlocks.contains(pos);
+    }
+
+    public void markPlayerPlacedBlock(BlockPos pos) {
+        if (playerPlacedBlocks.add(pos.immutable())) {
+            setDirty();
+        }
+    }
+
+    public void unmarkPlayerPlacedBlock(BlockPos pos) {
+        if (playerPlacedBlocks.remove(pos)) {
+            setDirty();
+        }
     }
 
     public boolean hasStartMarketSpawned() {

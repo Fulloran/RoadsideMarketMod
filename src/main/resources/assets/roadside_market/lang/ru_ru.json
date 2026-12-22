@@ -79,6 +79,7 @@
   "screen.roadside_market.buy_title": "Покупка",
   "screen.roadside_market.buy_unit_multi": "Цена: %s C за %s шт.",
   "screen.roadside_market.buy_total": "Итого: %s C",
+  "screen.roadside_market.buy_total_sell": "Итого: %s C | Сдать: +%s C",
   "screen.roadside_market.buy_confirm": "Купить",
   "screen.roadside_market.buy_cancel": "Отмена",
   "screen.roadside_market.buy_max": "Макс",
