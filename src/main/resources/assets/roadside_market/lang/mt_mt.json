@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Suq tat-Triq: X=%s, Z=%s (~%s blokki 'l bogħod).",
   "message.roadside_market.locator_none": "Is-suq għadu ma ġġenerax f'din id-dinja — erġa' pprova aktar tard jew esplora.",
   "message.roadside_market.layout_single_shop": "Fadal ħanut wieħed biss: dak modern fuq il-post tal-bidu (X=%s, Z=%s). It-tieni ħanut tneħħa.",
-  "message.roadside_market.shelf_locked": "Wiri biss: oġġetti fuq l-ixkaffa ma jistgħux jittieħdu — tixtrihom permezz tal-katalgu!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Wiri biss: oġġetti fuq l-ixkaffa ma jistgħux jittieħdu — tixtrihom permezz tal-katalgu!"
 }

@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Mercado de carretera: X=%s, Z=%s (~%s cuadras de distancia).",
   "message.roadside_market.locator_none": "El mercado aún no se ha generado en este mundo; inténtalo de nuevo más tarde o explora.",
   "message.roadside_market.layout_single_shop": "Sólo queda una tienda: la moderna en el punto de partida (X=%s, Z=%s). La segunda tienda fue eliminada.",
-  "message.roadside_market.shelf_locked": "Solo exposición: los artículos de estantería no se pueden llevar: ¡cómprelos a través del catálogo!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Solo exposición: los artículos de estantería no se pueden llevar: ¡cómprelos a través del catálogo!"
 }

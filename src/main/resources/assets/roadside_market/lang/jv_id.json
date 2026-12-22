@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Pasar pinggir dalan: X=%s, Z=%s (~%s blok adoh).",
   "message.roadside_market.locator_none": "Pasar durung ngasilake ing jagad iki - coba maneh mengko utawa jelajahi.",
   "message.roadside_market.layout_single_shop": "Mung siji toko sing isih ana: sing modern ing titik wiwitan (X=%s, Z=%s). Toko kapindho dibusak.",
-  "message.roadside_market.shelf_locked": "Mung tampilan: barang rak ora bisa dijupuk — tuku liwat katalog!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Mung tampilan: barang rak ora bisa dijupuk — tuku liwat katalog!"
 }

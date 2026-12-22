@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Mercato in strada: X=%s, Z=%s (~%s isolati).",
   "message.roadside_market.locator_none": "El marcà no’l ga gnancora xenerà in sto mondo — prova da novo dopo o esplora.",
   "message.roadside_market.layout_single_shop": "Resta solo un negozio: quello moderno sul punto de partenza (X=%s, Z=%s). El secondo negosio el xe stà cavà.",
-  "message.roadside_market.shelf_locked": "Solo mostra: no se pol ciapàr i ogeti suła scafała — conprali dal catałogo!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Solo mostra: no se pol ciapàr i ogeti suła scafała — conprali dal catałogo!"
 }

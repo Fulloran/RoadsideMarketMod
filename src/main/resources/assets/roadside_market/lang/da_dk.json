@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Vejsidemarked: X=%s, Z=%s (~%s gader væk).",
   "message.roadside_market.locator_none": "Markedet har ikke genereret i denne verden endnu - prøv igen senere eller udforsk.",
   "message.roadside_market.layout_single_shop": "Kun én butik er tilbage: den moderne på startstedet (X=%s, Z=%s). Den anden butik blev fjernet.",
-  "message.roadside_market.shelf_locked": "Vis kun: hyldevarer kan ikke tages med - køb dem gennem kataloget!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Vis kun: hyldevarer kan ikke tages med - køb dem gennem kataloget!"
 }

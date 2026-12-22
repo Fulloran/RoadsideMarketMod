@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Roadside Market: X=%s, Z=%s (~%s blokke weg).",
   "message.roadside_market.locator_none": "De mert heet nog neet in dees wereld gegenereerd — probeer later nog ‘ns of verkin.",
   "message.roadside_market.layout_single_shop": "Slechts ein winkel is euvergebleve: de moderne op de startpunt (X=%s, Z=%s). De twiede winkel is verwijderd.",
-  "message.roadside_market.shelf_locked": "Allein weergave: rekkenprodukte kinne neet weure genome — koop ze via de catalogus!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Allein weergave: rekkenprodukte kinne neet weure genome — koop ze via de catalogus!"
 }

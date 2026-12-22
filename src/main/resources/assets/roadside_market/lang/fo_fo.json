@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Marknaður við vegin: X=%s, Z=%s (~%s blokkar burtur).",
   "message.roadside_market.locator_none": "Marknaðurin hevur ikki framleitt í hesum heimi enn — royn aftur seinni ella kanna.",
   "message.roadside_market.layout_single_shop": "Bert ein handil er eftir: tann nútímans á byrjanarstaðnum (X=%s, Z=%s). Annar handilin varð tikin burtur.",
-  "message.roadside_market.shelf_locked": "Einans sýning: hillalutir kunnu ikki takast — keyp teir gjøgnum katalogin!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Einans sýning: hillalutir kunnu ikki takast — keyp teir gjøgnum katalogin!"
 }

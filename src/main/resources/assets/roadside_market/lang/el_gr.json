@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Οδική αγορά: X=%s, Z=%s (~%s τετράγωνα μακριά).",
   "message.roadside_market.locator_none": "Η αγορά δεν έχει δημιουργηθεί ακόμα σε αυτόν τον κόσμο — δοκιμάστε ξανά αργότερα ή εξερευνήστε.",
   "message.roadside_market.layout_single_shop": "Απομένει μόνο ένα κατάστημα: το σύγχρονο στο σημείο εκκίνησης (X=%s, Z=%s). Το δεύτερο κατάστημα αφαιρέθηκε.",
-  "message.roadside_market.shelf_locked": "Εμφάνιση μόνο: δεν μπορείτε να πάρετε τα είδη ραφιού — αγοράστε τα μέσω του καταλόγου!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Εμφάνιση μόνο: δεν μπορείτε να πάρετε τα είδη ραφιού — αγοράστε τα μέσω του καταλόγου!"
 }

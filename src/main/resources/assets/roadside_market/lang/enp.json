@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Roadside Market: X=%s, Z=%s (~%s blocks away).",
   "message.roadside_market.locator_none": "The market has not generated in this world yet — try again later or explore.",
   "message.roadside_market.layout_single_shop": "Only one shop remains: the modern one on the start spot (X=%s, Z=%s). The second shop was removed.",
-  "message.roadside_market.shelf_locked": "Display only: shelf items cannot be taken — buy them through the catalogue!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Display only: shelf items cannot be taken — buy them through the catalogue!"
 }

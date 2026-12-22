@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Жол бойындағы базар: X=%s, Z=%s (~%s блок қашықтықта).",
   "message.roadside_market.locator_none": "Бұл әлемде нарық әлі пайда болған жоқ — кейінірек қайталап көріңіз немесе зерттеңіз.",
   "message.roadside_market.layout_single_shop": "Бір ғана дүкен қалды: бастапқы орнындағы заманауи дүкен (X=%s, Z=%s). Екінші дүкен жойылды.",
-  "message.roadside_market.shelf_locked": "Тек дисплей: сөре заттарын алу мүмкін емес — оларды каталог арқылы сатып алыңыз!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Тек дисплей: сөре заттарын алу мүмкін емес — оларды каталог арқылы сатып алыңыз!"
 }

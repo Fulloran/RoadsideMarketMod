@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Roadside Market: X=%s, Z=%s (~%s blokken fuort).",
   "message.roadside_market.locator_none": "De merk is noch net generearre yn dizze wrâld - besykje letter nochris of ferkenne.",
   "message.roadside_market.layout_single_shop": "Der bliuwt mar ien winkel oer: de moderne op it startplak (X=%s, Z=%s). De twadde winkel waard fuorthelle.",
-  "message.roadside_market.shelf_locked": "Allinich werjaan: plankartikelen kinne net wurde nommen - keapje se fia de katalogus!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Allinich werjaan: plankartikelen kinne net wurde nommen - keapje se fia de katalogus!"
 }

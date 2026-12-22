@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "सड़क किनारे का बाज़ार: X=%s, Z=%s (~%s ब्लॉक दूर)।",
   "message.roadside_market.locator_none": "इस दुनिया में बाज़ार अभी तक उत्पन्न नहीं हुआ है - बाद में पुनः प्रयास करें या अन्वेषण करें।",
   "message.roadside_market.layout_single_shop": "केवल एक दुकान बची है: आरंभिक स्थान पर आधुनिक दुकान (X=%s, Z=%s)। दूसरी दुकान हटा दी गई।",
-  "message.roadside_market.shelf_locked": "केवल प्रदर्शन: शेल्फ आइटम नहीं लिए जा सकते - उन्हें कैटलॉग के माध्यम से खरीदें!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "केवल प्रदर्शन: शेल्फ आइटम नहीं लिए जा सकते - उन्हें कैटलॉग के माध्यम से खरीदें!"
 }

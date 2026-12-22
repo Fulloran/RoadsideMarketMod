@@ -233,14 +233,6 @@ public class MarketScreen extends Screen {
         gui.text(this.font, balText, balX + 7, top + 10, 0xFF4ADE80, false);
 
         drawChip(gui, balX - 24, top + 6, 18, 16, darkTheme ? "☀" : "☾", 0xFF334155, mouseX, mouseY);
-        if (com.fulloran.roadsidemarket.RoadsideMarketConfig.hasSupportUrl()) {
-            String supText = Component.translatable("screen.roadside_market.support").getString();
-            int supW = this.font.width(supText) + 10;
-            int supX = balX - 24 - 4 - supW;
-            boolean supHover = mouseX >= supX && mouseX <= supX + supW && mouseY >= top + 6 && mouseY <= top + 22;
-            gui.fill(supX, top + 6, supX + supW, top + 22, supHover ? 0xFFE11D48 : 0xFF9F1239);
-            gui.text(this.font, supText, supX + 5, top + 10, 0xFFFFFFFF, false);
-        }
         drawChip(gui, left + PANEL_W - 22, top + 6, 16, 16, "X", 0xFFDC2626, mouseX, mouseY);
 
         super.extractRenderState(gui, mouseX, mouseY, partialTick);
@@ -1066,20 +1058,6 @@ public class MarketScreen extends Screen {
             return true;
         }
 
-        if (com.fulloran.roadsidemarket.RoadsideMarketConfig.hasSupportUrl()) {
-            String supText = Component.translatable("screen.roadside_market.support").getString();
-            int supW = this.font.width(supText) + 10;
-            int supX = balX - 24 - 4 - supW;
-            if (mx >= supX && mx <= supX + supW && my >= top + 6 && my <= top + 22) {
-                try {
-                    java.net.URI uri = net.minecraft.util.Util.parseAndValidateUntrustedUri(
-                            com.fulloran.roadsidemarket.RoadsideMarketConfig.supportUrl);
-                    net.minecraft.client.gui.screens.ConfirmLinkScreen.confirmLinkNow(this, uri);
-                } catch (Exception ignored) {
-                }
-                return true;
-            }
-        }
 
         // Sidebar clicks
         int sbX = left + 8;

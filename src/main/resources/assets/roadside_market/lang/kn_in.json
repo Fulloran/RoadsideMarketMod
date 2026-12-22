@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "ರಸ್ತೆಬದಿಯ ಮಾರುಕಟ್ಟೆ: X=%s, Z=%s (~%s ಬ್ಲಾಕ್‌ಗಳ ದೂರ).",
   "message.roadside_market.locator_none": "ಈ ಜಗತ್ತಿನಲ್ಲಿ ಮಾರುಕಟ್ಟೆಯನ್ನು ಇನ್ನೂ ರಚಿಸಲಾಗಿಲ್ಲ - ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಅನ್ವೇಷಿಸಿ.",
   "message.roadside_market.layout_single_shop": "ಕೇವಲ ಒಂದು ಅಂಗಡಿ ಮಾತ್ರ ಉಳಿದಿದೆ: ಪ್ರಾರಂಭದ ಸ್ಥಳದಲ್ಲಿ ಆಧುನಿಕವಾದದ್ದು (X=%s, Z=%s). ಎರಡನೇ ಅಂಗಡಿಯನ್ನು ತೆಗೆದುಹಾಕಲಾಯಿತು.",
-  "message.roadside_market.shelf_locked": "ಪ್ರದರ್ಶನ ಮಾತ್ರ: ಶೆಲ್ಫ್ ವಸ್ತುಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಲಾಗುವುದಿಲ್ಲ - ಕ್ಯಾಟಲಾಗ್ ಮೂಲಕ ಅವುಗಳನ್ನು ಖರೀದಿಸಿ!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "ಪ್ರದರ್ಶನ ಮಾತ್ರ: ಶೆಲ್ಫ್ ವಸ್ತುಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಲಾಗುವುದಿಲ್ಲ - ಕ್ಯಾಟಲಾಗ್ ಮೂಲಕ ಅವುಗಳನ್ನು ಖರೀದಿಸಿ!"
 }

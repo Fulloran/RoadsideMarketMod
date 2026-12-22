@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Pasar Pinggir Jalan: X=%s, Z=%s (~%s blok jauhnya).",
   "message.roadside_market.locator_none": "Pasar belum terbentuk di dunia ini — coba lagi nanti atau jelajahi.",
   "message.roadside_market.layout_single_shop": "Hanya satu toko yang tersisa: toko modern di titik awal (X=%s, Z=%s). Toko kedua telah dihapus.",
-  "message.roadside_market.shelf_locked": "Hanya dipajang: item rak tidak dapat diambil — beli melalui katalog!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Hanya dipajang: item rak tidak dapat diambil — beli melalui katalog!"
 }

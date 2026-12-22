@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Suuqa Waddada dhinaceeda: X=%s, Z=%s (~%s ayaa ka fog).",
   "message.roadside_market.locator_none": "Suuqa weli dunidan kama soo bixin - isku day mar kale hadhow ama sahamin.",
   "message.roadside_market.layout_single_shop": "Kaliya hal dukaan ayaa soo haray: kan casriga ah ee ku yaal goobta bilowga ah (X=%s, Z=%s). Dukaankii labaad waa laga saaray.",
-  "message.roadside_market.shelf_locked": "Muujinta kaliya: Shayada shelf lama qaadan karo - ka iibso buug-yaraha!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Muujinta kaliya: Shayada shelf lama qaadan karo - ka iibso buug-yaraha!"
 }

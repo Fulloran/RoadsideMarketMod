@@ -62,17 +62,11 @@ The Coin Wallet stores coins and withdraws them as items, the All-in-One Catalog
 | `rareCooldownMultiplier` | `1.0` | Scales personal cooldowns on rare goods (`0` disables them). |
 | `includeModdedItems` | `true` | Add items from other installed mods to the catalog. |
 | `excludedModNamespaces` | `[]` | Mod namespaces to exclude from the catalog, e.g. `["create", "botania"]`. |
-| `showSupportButton` | `true` | Show the Support button in the catalogue header. |
-| `supportUrl` | `""` | Link opened by the Support button (`http://` or `https://`). Empty hides the button. |
 
 ## Known limits
 
 - In multiplayer the client and server build the catalogue from their own item registries; modded item lists can differ if installed mods differ.
 - Price multipliers set on a dedicated server are applied on the server for transactions; the client display uses the same config file only in single-player.
-
-## Support
-
-If you enjoy the mod and want to support development, set `supportUrl` in the config to your donation page and the Support button will appear in the catalogue header.
 
 ## License
 
@@ -80,4 +74,4 @@ MIT — see [LICENSE](LICENSE).
 
 ## Русский (кратко)
 
-Мод «Придорожный маркет» для Minecraft 26.3 (Fabric): рынок в мире, монеты, каталог с ежедневными скидками, заказы с доставкой в почтовый ящик, телефон, VIP-карта, охраняемая зона, мобильный поставщик и 144 языка интерфейса. Настройки — в `config/roadside_market.json` (цены, задержка доставки, кулдауны, модовые предметы, ссылка на поддержку).
+Мод «Придорожный маркет» для Minecraft 26.3 (Fabric): рынок в мире, монеты, каталог с ежедневными скидками, заказы с доставкой в почтовый ящик, телефон, VIP-карта, охраняемая зона, мобильный поставщик и 144 языка интерфейса. Настройки — в `config/roadside_market.json` (цены, задержка доставки, кулдауны, модовые предметы).

@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "ตลาดริมถนน: X=%s, Z=%s (ห่างออกไป ~%s ช่วงตึก)",
   "message.roadside_market.locator_none": "ตลาดยังไม่ได้เกิดขึ้นในโลกนี้ — ลองอีกครั้งในภายหลังหรือสำรวจ",
   "message.roadside_market.layout_single_shop": "เหลือเพียงร้านเดียวเท่านั้น: ร้านทันสมัยที่จุดเริ่มต้น (X=%s, Z=%s) ร้านที่สองถูกถอดออก",
-  "message.roadside_market.shelf_locked": "จัดแสดงเท่านั้น: ไม่สามารถนำสิ่งของที่วางไว้บนชั้นวางได้ — ซื้อผ่านแค็ตตาล็อก!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "จัดแสดงเท่านั้น: ไม่สามารถนำสิ่งของที่วางไว้บนชั้นวางได้ — ซื้อผ่านแค็ตตาล็อก!"
 }

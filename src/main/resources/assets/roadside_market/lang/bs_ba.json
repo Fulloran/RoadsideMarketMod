@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Tržište pored puta: X=%s, Z=%s (~%s blokova dalje).",
   "message.roadside_market.locator_none": "Tržište se još nije stvorilo na ovom svijetu - pokušajte ponovo kasnije ili istražite.",
   "message.roadside_market.layout_single_shop": "Ostala je samo jedna radnja: moderna na startnom mjestu (X=%s, Z=%s). Druga radnja je uklonjena.",
-  "message.roadside_market.shelf_locked": "Samo prikaz: artikli na policama se ne mogu preuzeti — kupite ih preko kataloga!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Samo prikaz: artikli na policama se ne mogu preuzeti — kupite ih preko kataloga!"
 }

@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Mercat de carretera: X=%s, Z=%s (~%s illes de distància).",
   "message.roadside_market.locator_none": "El mercat encara no s'ha generat en aquest món: torna-ho a provar més tard o explora.",
   "message.roadside_market.layout_single_shop": "Només queda una botiga: la moderna al punt d'inici (X=%s, Z=%s). La segona botiga va ser eliminada.",
-  "message.roadside_market.shelf_locked": "Només exposició: no es poden agafar articles de prestatge; compra-los a través del catàleg!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Només exposició: no es poden agafar articles de prestatge; compra-los a través del catàleg!"
 }

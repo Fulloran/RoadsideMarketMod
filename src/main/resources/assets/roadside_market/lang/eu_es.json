@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Errepideko Merkatua: X=%s, Z=%s (~%s bloke urrun).",
   "message.roadside_market.locator_none": "Merkatua ez da mundu honetan sortu oraindik - saiatu berriro geroago edo arakatu.",
   "message.roadside_market.layout_single_shop": "Denda bakarra geratzen da: hasierako lekuan dagoen modernoa (X=%s, Z=%s). Bigarren denda kendu zuten.",
-  "message.roadside_market.shelf_locked": "Bistaratzea soilik: ezin dira apalategiko elementuak hartu — erosi katalogoaren bidez!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Bistaratzea soilik: ezin dira apalategiko elementuak hartu — erosi katalogoaren bidez!"
 }

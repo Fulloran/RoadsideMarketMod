@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Ճամփեզրի շուկա՝ X=%s, Z=%s (~%s բլոկների հեռավորության վրա):",
   "message.roadside_market.locator_none": "Շուկան այս աշխարհում դեռ չի առաջացել. փորձեք ավելի ուշ կամ ուսումնասիրեք:",
   "message.roadside_market.layout_single_shop": "Մնացել է միայն մեկ խանութ՝ ժամանակակիցը սկզբնական տեղում (X=%s, Z=%s): Երկրորդ խանութը հանվել է.",
-  "message.roadside_market.shelf_locked": "Ցուցադրել միայն. դարակների իրերը հնարավոր չէ վերցնել. գնել դրանք կատալոգի միջոցով:",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Ցուցադրել միայն. դարակների իրերը հնարավոր չէ վերցնել. գնել դրանք կատալոգի միջոցով:"
 }

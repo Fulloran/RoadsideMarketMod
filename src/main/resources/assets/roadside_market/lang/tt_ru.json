@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Roadside Market: X=%s, Z=%s (~%s blocks away).",
   "message.roadside_market.locator_none": "Базар бу дөньяда әле барлыкка килмәгән - соңрак кабатлап карагыз яки тикшерегез.",
   "message.roadside_market.layout_single_shop": "Only one shop remains: the modern one on the start spot (X=%s, Z=%s). The second shop was removed.",
-  "message.roadside_market.shelf_locked": "Бары тик күрсәтегез: киштә әйберләрен алып булмый - аларны каталог аша сатып алыгыз!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Бары тик күрсәтегез: киштә әйберләрен алып булмый - аларны каталог аша сатып алыгыз!"
 }

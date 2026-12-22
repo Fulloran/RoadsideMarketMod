@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Vojaborda Merkato: X=%s, Z=%s (~%s blokoj for).",
   "message.roadside_market.locator_none": "La merkato ankoraŭ ne generiĝis en ĉi tiu mondo - provu denove poste aŭ esploru.",
   "message.roadside_market.layout_single_shop": "Nur unu butiko restas: la moderna sur la komenca loko (X=%s, Z=%s). La dua butiko estis forigita.",
-  "message.roadside_market.shelf_locked": "Nur ekrano: bretaj aĵoj ne povas esti prenitaj - aĉetu ilin per la katalogo!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Nur ekrano: bretaj aĵoj ne povas esti prenitaj - aĉetu ilin per la katalogo!"
 }

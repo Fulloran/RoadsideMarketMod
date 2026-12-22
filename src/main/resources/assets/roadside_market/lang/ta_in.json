@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "சாலையோர சந்தை: X=%s, Z=%s (~%s தொகுதிகள் தொலைவில்).",
   "message.roadside_market.locator_none": "இந்த உலகில் சந்தை இன்னும் உருவாக்கப்படவில்லை - பிறகு முயற்சிக்கவும் அல்லது ஆராயவும்.",
   "message.roadside_market.layout_single_shop": "ஒரே ஒரு கடை மட்டுமே உள்ளது: தொடக்க இடத்தில் உள்ள நவீன கடை (X=%s, Z=%s). இரண்டாவது கடை அகற்றப்பட்டது.",
-  "message.roadside_market.shelf_locked": "காட்சிக்கு மட்டும்: அலமாரியில் பொருட்களை எடுக்க முடியாது — பட்டியல் மூலம் அவற்றை வாங்கவும்!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "காட்சிக்கு மட்டும்: அலமாரியில் பொருட்களை எடுக்க முடியாது — பட்டியல் மூலம் அவற்றை வாங்கவும்!"
 }

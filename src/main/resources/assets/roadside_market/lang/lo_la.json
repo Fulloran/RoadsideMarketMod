@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "ຕະຫຼາດແຄມທາງ: X=%s, Z=%s (~%s blocks ໄປ).",
   "message.roadside_market.locator_none": "ຕະຫຼາດຍັງບໍ່ໄດ້ສ້າງຢູ່ໃນໂລກນີ້ເທື່ອ — ລອງອີກຄັ້ງໃນພາຍຫຼັງ ຫຼືສຳຫຼວດເບິ່ງ.",
   "message.roadside_market.layout_single_shop": "ມີພຽງແຕ່ຮ້ານດຽວເທົ່ານັ້ນ: ຮ້ານທີ່ທັນສະໄຫມຢູ່ໃນຈຸດເລີ່ມຕົ້ນ (X=%s, Z=%s). ຮ້ານທີສອງຖືກໂຍກຍ້າຍ.",
-  "message.roadside_market.shelf_locked": "ສະ​ແດງ​ໃຫ້​ເຫັນ​ເທົ່າ​ນັ້ນ: ລາຍ​ການ​ຊັ້ນ​ວາງ​ບໍ່​ສາ​ມາດ​ໄດ້​ຮັບ​ການ​ເອົາ — ຊື້​ພວກ​ມັນ​ໂດຍ​ຜ່ານ​ລາຍ​ການ​!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "ສະ​ແດງ​ໃຫ້​ເຫັນ​ເທົ່າ​ນັ້ນ: ລາຍ​ການ​ຊັ້ນ​ວາງ​ບໍ່​ສາ​ມາດ​ໄດ້​ຮັບ​ການ​ເອົາ — ຊື້​ພວກ​ມັນ​ໂດຍ​ຜ່ານ​ລາຍ​ການ​!"
 }

@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Замын зах: X=%s, Z=%s (~%s блок зайтай).",
   "message.roadside_market.locator_none": "Зах зээл энэ ертөнцөд хараахан бий болоогүй байна - дараа дахин оролдох эсвэл судлах.",
   "message.roadside_market.layout_single_shop": "Зөвхөн нэг дэлгүүр үлдсэн: орчин үеийн дэлгүүр (X=%s, Z=%s). Хоёр дахь дэлгүүрийг устгасан.",
-  "message.roadside_market.shelf_locked": "Зөвхөн харуулах: тавиурын зүйлсийг авах боломжгүй - тэдгээрийг каталогоор худалдаж аваарай!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Зөвхөн харуулах: тавиурын зүйлсийг авах боломжгүй - тэдгээрийг каталогоор худалдаж аваарай!"
 }

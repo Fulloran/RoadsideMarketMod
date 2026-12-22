@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Marc'had war ribl an hent : X=%s, Z=%s (~%s bloc'hadoù pelloc'h).",
   "message.roadside_market.locator_none": "N'eo ket bet krouet ar marc'had er bed-mañ c'hoazh — klaskit en-dro diwezhatoc'h pe ergerzhit.",
   "message.roadside_market.layout_single_shop": "Ne chom nemet ur stal : an hini vodern war al lec'h loc'hañ (X=%s, Z=%s). Tennet e oa bet an eil stal.",
-  "message.roadside_market.shelf_locked": "Diskouez hepken : n'haller ket kemer an traoù war ar stal — prenit anezho dre ar c'hatalog !",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Diskouez hepken : n'haller ket kemer an traoù war ar stal — prenit anezho dre ar c'hatalog !"
 }

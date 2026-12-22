@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Yoʻl boʻyidagi bozor: X=%s, Z=%s (~%s blok masofada).",
   "message.roadside_market.locator_none": "Bu dunyoda bozor hali yaratilmagan - keyinroq qayta urinib ko'ring yoki o'rganing.",
   "message.roadside_market.layout_single_shop": "Faqat bitta do‘kon qoldi: boshlang‘ich joyidagi zamonaviy do‘kon (X=%s, Z=%s). Ikkinchi do'kon olib tashlandi.",
-  "message.roadside_market.shelf_locked": "Faqat ko'rsatish: javon buyumlarini olib bo'lmaydi — ularni katalog orqali sotib oling!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Faqat ko'rsatish: javon buyumlarini olib bo'lmaydi — ularni katalog orqali sotib oling!"
 }

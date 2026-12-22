@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Mercado na estrada: X=%s, Z=%s (~%s cuadras de distancia).",
   "message.roadside_market.locator_none": "O mercado aínda non se xerou neste mundo. Téntao de novo máis tarde ou explora.",
   "message.roadside_market.layout_single_shop": "Só queda unha tenda: a moderna no punto de partida (X=%s, Z=%s). A segunda tenda foi eliminada.",
-  "message.roadside_market.shelf_locked": "Só exhibición: non se poden coller artigos de andel; cómpreos a través do catálogo.",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Só exhibición: non se poden coller artigos de andel; cómpreos a través do catálogo."
 }

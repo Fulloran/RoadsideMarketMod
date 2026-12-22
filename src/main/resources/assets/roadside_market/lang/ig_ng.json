@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Ahịa n'akụkụ okporo ụzọ: X=%s, Z=%s (~%s gbochiri).",
   "message.roadside_market.locator_none": "Emebebeghị ahịa ahụ n'ụwa a - nwaa ọzọ ma emechaa ma ọ bụ chọpụta.",
   "message.roadside_market.layout_single_shop": "Naanị otu ụlọ ahịa ka dị: nke ọgbara ọhụrụ na ebe mmalite (X=%s, Z=%s). Ewepụrụ ụlọ ahịa nke abụọ.",
-  "message.roadside_market.shelf_locked": "Ngosipụta naanị: enweghị ike iwere ihe shelf - zụta ha site na katalọgụ!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Ngosipụta naanị: enweghị ike iwere ihe shelf - zụta ha site na katalọgụ!"
 }

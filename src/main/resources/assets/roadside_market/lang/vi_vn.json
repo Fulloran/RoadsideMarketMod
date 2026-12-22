@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Chợ ven đường: X=%s, Z=%s (cách ~%s dãy nhà).",
   "message.roadside_market.locator_none": "Thị trường vẫn chưa được tạo ra trên thế giới này - hãy thử lại sau hoặc khám phá.",
   "message.roadside_market.layout_single_shop": "Chỉ còn lại một cửa hàng: cửa hàng hiện đại ở vị trí bắt đầu (X=%s, Z=%s). Cửa hàng thứ hai đã bị dỡ bỏ.",
-  "message.roadside_market.shelf_locked": "Chỉ trưng bày: không thể lấy các mặt hàng trên kệ - hãy mua chúng qua danh mục!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Chỉ trưng bày: không thể lấy các mặt hàng trên kệ - hãy mua chúng qua danh mục!"
 }

@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Pad langs die mark: X=%s, Z=%s (~%s blokke weg).",
   "message.roadside_market.locator_none": "Die mark het nog nie in hierdie wêreld gegenereer nie - probeer later weer of verken.",
   "message.roadside_market.layout_single_shop": "Slegs een winkel bly oor: die moderne een op die wegspringplek (X=%s, Z=%s). Die tweede winkel is verwyder.",
-  "message.roadside_market.shelf_locked": "Vertoon slegs: rakitems kan nie geneem word nie - koop dit deur die katalogus!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Vertoon slegs: rakitems kan nie geneem word nie - koop dit deur die katalogus!"
 }

@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Marché en bordure de route : X=%s, Z=%s (à environ %s pâtés de maisons).",
   "message.roadside_market.locator_none": "Le marché n’a pas encore généré de marché dans ce monde – réessayez plus tard ou explorez.",
   "message.roadside_market.layout_single_shop": "Il ne reste qu'une seule boutique : la moderne sur le point de départ (X=%s, Z=%s). La deuxième boutique a été supprimée.",
-  "message.roadside_market.shelf_locked": "Affichage uniquement : les articles en rayon ne peuvent pas être emportés – achetez-les via le catalogue !",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Affichage uniquement : les articles en rayon ne peuvent pas être emportés – achetez-les via le catalogue !"
 }

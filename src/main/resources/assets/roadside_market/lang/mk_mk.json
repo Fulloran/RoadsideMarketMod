@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Пазарен пазар: X=%s, Z=%s (~%s блокови подалеку).",
   "message.roadside_market.locator_none": "Пазарот сè уште не е создаден во овој свет - обидете се повторно подоцна или истражувајте.",
   "message.roadside_market.layout_single_shop": "Останува само една продавница: модерната на стартното место (X=%s, Z=%s). Вториот дуќан беше отстранет.",
-  "message.roadside_market.shelf_locked": "Само приказ: предметите од полицата не може да се земат - купете ги преку каталогот!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Само приказ: предметите од полицата не може да се земат - купете ги преку каталогот!"
 }

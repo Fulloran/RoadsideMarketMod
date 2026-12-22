@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Vegamarkaður: X=%s, Z=%s (~%s húsaröð í burtu).",
   "message.roadside_market.locator_none": "Markaðurinn hefur ekki skapast í þessum heimi ennþá - reyndu aftur síðar eða skoðaðu.",
   "message.roadside_market.layout_single_shop": "Aðeins ein búð er eftir: sú nútímalega á upphafsstaðnum (X=%s, Z=%s). Önnur búðin var fjarlægð.",
-  "message.roadside_market.shelf_locked": "Sýna aðeins: ekki er hægt að taka hilluvörur - keyptu þá í gegnum vörulistann!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Sýna aðeins: ekki er hægt að taka hilluvörur - keyptu þá í gegnum vörulistann!"
 }

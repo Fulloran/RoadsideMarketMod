@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Mercato lungo la strada: X=%s, Z=%s (~%s isolati di distanza).",
   "message.roadside_market.locator_none": "Il mercato non è ancora stato generato in questo mondo: riprova più tardi o esplora.",
   "message.roadside_market.layout_single_shop": "Rimane solo un negozio: quello moderno nel punto di partenza (X=%s, Z=%s). Il secondo negozio è stato rimosso.",
-  "message.roadside_market.shelf_locked": "Solo esposizione: gli articoli a scaffale non possono essere presi: acquistali tramite il catalogo!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Solo esposizione: gli articoli a scaffale non possono essere presi: acquistali tramite il catalogo!"
 }

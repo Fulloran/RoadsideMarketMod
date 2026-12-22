@@ -30,8 +30,6 @@ public final class RoadsideMarketConfig {
     public static volatile boolean includeModdedItems = true;
     public static volatile List<String> excludedModNamespaces = List.of();
 
-    public static volatile boolean showSupportButton = true;
-    public static volatile String supportUrl = "";
 
     private static boolean loaded = false;
 
@@ -73,21 +71,12 @@ public final class RoadsideMarketConfig {
         includeModdedItems = readBool(root, "includeModdedItems", includeModdedItems);
         excludedModNamespaces = readStringList(root, "excludedModNamespaces", List.of());
 
-        showSupportButton = readBool(root, "showSupportButton", showSupportButton);
-        String url = root.has("supportUrl") && root.get("supportUrl").isJsonPrimitive()
-                ? root.get("supportUrl").getAsString().trim() : supportUrl;
-        supportUrl = url.startsWith("https://") || url.startsWith("http://") ? url : "";
-
         try {
             Files.createDirectories(file.getParent());
             Files.writeString(file, toJson(), StandardCharsets.UTF_8);
         } catch (Exception e) {
             RoadsideMarketMod.LOGGER.warn("Could not write config {}: {}", file, e.getMessage());
         }
-    }
-
-    public static boolean hasSupportUrl() {
-        return showSupportButton && !supportUrl.isEmpty();
     }
 
     private static String toJson() {
@@ -108,8 +97,6 @@ public final class RoadsideMarketConfig {
             arr.add(ns);
         }
         o.add("excludedModNamespaces", arr);
-        o.addProperty("showSupportButton", showSupportButton);
-        o.addProperty("supportUrl", supportUrl);
         return new GsonBuilder().setPrettyPrinting().create().toJson(o) + "\n";
     }
 

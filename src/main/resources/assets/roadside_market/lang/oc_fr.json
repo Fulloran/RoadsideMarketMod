@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Mercat de bòrd de rota: X=%s, Z=%s (~%s a blòts de distància).",
   "message.roadside_market.locator_none": "Lo mercat a pas encara generat dins aquel mond — ensajatz tornarmai mai tard o exploratz.",
   "message.roadside_market.layout_single_shop": "Solament una botiga demòra : la modèrna sul punt de partença (X=%s, Z=%s). La segonda botiga foguèt levada.",
-  "message.roadside_market.shelf_locked": "Afichar solament: los articles de l'estanquièr pòdon pas èsser preses — los crompatz dins lo catalòg!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Afichar solament: los articles de l'estanquièr pòdon pas èsser preses — los crompatz dins lo catalòg!"
 }

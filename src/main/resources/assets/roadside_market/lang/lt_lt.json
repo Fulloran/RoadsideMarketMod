@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Pakelės turgus: X=%s, Z=%s (~%s kvartalų).",
   "message.roadside_market.locator_none": "Rinka šiame pasaulyje dar nesusikūrė – bandykite dar kartą vėliau arba tyrinėkite.",
   "message.roadside_market.layout_single_shop": "Liko tik viena parduotuvė: moderni starto vietoje (X=%s, Z=%s). Antroji parduotuvė buvo pašalinta.",
-  "message.roadside_market.shelf_locked": "Tik rodyti: lentynos prekių paimti negalima – pirkite per katalogą!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Tik rodyti: lentynos prekių paimti negalima – pirkite per katalogą!"
 }

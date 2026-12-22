@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Út menti piac: X=%s, Z=%s (~%s háztömbnyire).",
   "message.roadside_market.locator_none": "A piac még nem generált ezen a világon – próbálja újra később, vagy fedezze fel.",
   "message.roadside_market.layout_single_shop": "Csak egy bolt maradt: a modern a rajthelyen (X=%s, Z=%s). A második boltot eltávolították.",
-  "message.roadside_market.shelf_locked": "Csak megjelenítés: a polcokat nem lehet elvinni – vásárolja meg a katalógusból!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Csak megjelenítés: a polcokat nem lehet elvinni – vásárolja meg a katalógusból!"
 }

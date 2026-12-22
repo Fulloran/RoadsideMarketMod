@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Silniční trh: X=%s, Z=%s (~%s bloků daleko).",
   "message.roadside_market.locator_none": "Trh se v tomto světě ještě nevytvořil – zkuste to znovu později nebo prozkoumejte.",
   "message.roadside_market.layout_single_shop": "Zůstává pouze jeden obchod: moderní na startovním místě (X=%s, Z=%s). Druhý obchod byl odstraněn.",
-  "message.roadside_market.shelf_locked": "Pouze vystavení: regálové položky nelze vzít — kupte je přes katalog!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Pouze vystavení: regálové položky nelze vzít — kupte je přes katalog!"
 }

@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Юл буйы баҙары: X=%s, Z=%s (~%s блоктар алыҫлыҡта).",
   "message.roadside_market.locator_none": "Баҙар был донъяла әлегә генерацияланмаған — һуңыраҡ тағы ла тырышып ҡарағыҙ йәки тикшерергә.",
   "message.roadside_market.layout_single_shop": "Бер генә магазин ҡала: старт урынындағы замансаһы (X=%s, Z=%s). Икенсе магазинды алып ташлағандар.",
-  "message.roadside_market.shelf_locked": "Тик күрһәтеү: кәштә әйберҙәрен алып булмай — каталог аша һатып алығыҙ!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Тик күрһәтеү: кәштә әйберҙәрен алып булмай — каталог аша һатып алығыҙ!"
 }

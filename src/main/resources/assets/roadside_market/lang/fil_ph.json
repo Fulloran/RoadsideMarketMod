@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Roadside Market: X=%s, Z=%s (~%s block ang layo).",
   "message.roadside_market.locator_none": "Ang merkado ay hindi pa nabuo sa mundong ito — subukang muli sa ibang pagkakataon o mag-explore.",
   "message.roadside_market.layout_single_shop": "Isang tindahan na lang ang natitira: ang moderno sa panimulang lugar (X=%s, Z=%s). Ang pangalawang tindahan ay tinanggal.",
-  "message.roadside_market.shelf_locked": "Display lang: hindi maaaring kunin ang mga shelf item — bilhin ang mga ito sa pamamagitan ng catalogue!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Display lang: hindi maaaring kunin ang mga shelf item — bilhin ang mga ito sa pamamagitan ng catalogue!"
 }

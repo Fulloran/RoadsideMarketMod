@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Придорожній ринок: X=%s, Z=%s (~%s кварталів).",
   "message.roadside_market.locator_none": "Ринок ще не створено в цьому світі — спробуйте пізніше або досліджуйте.",
   "message.roadside_market.layout_single_shop": "Залишився лише один магазин: сучасний на місці старту (X=%s, Z=%s). Другий цех зняли.",
-  "message.roadside_market.shelf_locked": "Тільки показ: речі з полиці брати не можна — купуйте через каталог!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Тільки показ: речі з полиці брати не можна — купуйте через каталог!"
 }

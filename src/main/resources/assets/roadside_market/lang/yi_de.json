@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "ראָודסייד מאַרקעט: X=%s, Z=%s (~%s בלאַקס אַוועק).",
   "message.roadside_market.locator_none": "דער מאַרק איז נישט דזשענערייטאַד אין דער וועלט נאָך - פּרוּווט ווידער שפּעטער אָדער ויספאָרשן.",
   "message.roadside_market.layout_single_shop": "בלויז איין קראָם בלייבט: די מאָדערן איינער אויף די אָנהייב אָרט (X=%s, Z=%s). די צווייטע קראָם איז אַוועקגענומען.",
-  "message.roadside_market.shelf_locked": "ווייַז בלויז: פּאָליצע זאכן קענען ניט זיין גענומען - קויפן זיי דורך די קאַטאַלאָג!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "ווייַז בלויז: פּאָליצע זאכן קענען ניט זיין גענומען - קויפן זיי דורך די קאַטאַלאָג!"
 }

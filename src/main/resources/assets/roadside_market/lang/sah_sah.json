@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Суол кытыытыгар ырыынак: X=%s, Z=%s (~%s квартал тэйиччи).",
   "message.roadside_market.locator_none": "Ырыынак бу дойдуга өссө да үөскэ илик — кэлин хаттаан көр эбэтэр чинчий.",
   "message.roadside_market.layout_single_shop": "Биир эрэ маҕаһыын хаалбыт: аныгы маҕаһыын саҕаланыытыгар (X=%s, Z=%s). Иккис маҕаһыыны ылан кэбиспиттэр.",
-  "message.roadside_market.shelf_locked": "Көрдөрөр эрэ: полкаҕа баар маллары ылыахха сөбө суох — каталог нөҥүө атыылаһыҥ!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Көрдөрөр эрэ: полкаҕа баар маллары ылыахха сөбө суох — каталог нөҥүө атыылаһыҥ!"
 }

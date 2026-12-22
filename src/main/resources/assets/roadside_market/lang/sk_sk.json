@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Cestný trh: X=%s, Z=%s (~%s blokov ďalej).",
   "message.roadside_market.locator_none": "Trh sa v tomto svete ešte nevytvoril – skúste to znova neskôr alebo preskúmajte.",
   "message.roadside_market.layout_single_shop": "Zostáva len jeden obchod: moderný na štartovacom mieste (X=%s, Z=%s). Druhý obchod bol odstránený.",
-  "message.roadside_market.shelf_locked": "Len na vystavenie: položky na poličkách nie je možné brať — kúpte ich cez katalóg!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Len na vystavenie: položky na poličkách nie je možné brať — kúpte ich cez katalóg!"
 }

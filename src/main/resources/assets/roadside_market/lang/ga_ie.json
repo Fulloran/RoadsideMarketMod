@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Margadh Cois Bóthair: X=%s, Z=%s (~%s bloic).",
   "message.roadside_market.locator_none": "Níor ghin an margadh sa saol seo go fóill - bain triail eile as níos déanaí nó taiscéalaigh.",
   "message.roadside_market.layout_single_shop": "Níl ach siopa amháin fágtha: an ceann nua-aimseartha ar an bpointe tosaithe (X=%s, Z=%s). Baineadh an dara siopa.",
-  "message.roadside_market.shelf_locked": "Taispeáin amháin: ní féidir earraí seilfe a thógáil — ceannaigh tríd an gcatalóg iad!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Taispeáin amháin: ní féidir earraí seilfe a thógáil — ceannaigh tríd an gcatalóg iad!"
 }

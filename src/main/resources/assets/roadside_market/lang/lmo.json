@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Mercà sü la strada: X=%s, Z=%s (a ~%s isolament de distanza).",
   "message.roadside_market.locator_none": "El mercà s’è minga generà en chestu mund: pruva ancamò dopu o esplura.",
   "message.roadside_market.layout_single_shop": "Resta sultant un negozi: chel mudern sul punt de partenza (X=%s, Z=%s). El segond negozi l’è stà cavà.",
-  "message.roadside_market.shelf_locked": "Sultant visualizaziun: i articul de scaffal pœden no vèss ciapà - cumprà travers del catalogh!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Sultant visualizaziun: i articul de scaffal pœden no vèss ciapà - cumprà travers del catalogh!"
 }

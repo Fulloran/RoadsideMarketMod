@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Жол жээгиндеги базар: X=%s, Z=%s (~%s блок алыс).",
   "message.roadside_market.locator_none": "Бул дүйнөдө базар али пайда боло элек — кийинчерээк кайра аракет кылыңыз же изилдеңиз.",
   "message.roadside_market.layout_single_shop": "Бир гана дүкөн калды: баштапкы жеринде заманбап дүкөн (X=%s, Z=%s). Экинчи дүкөн алынып салынган.",
-  "message.roadside_market.shelf_locked": "Дисплейде гана: текче буюмдарын алууга болбойт — аларды каталог аркылуу сатып алыңыз!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Дисплейде гана: текче буюмдарын алууга болбойт — аларды каталог аркылуу сатып алыңыз!"
 }

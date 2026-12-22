@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Roadside Market: X=%s, Z=%s (~%s korttelin päässä).",
   "message.roadside_market.locator_none": "Markkinat eivät ole vielä kehittyneet tässä maailmassa – yritä myöhemmin uudelleen tai tutki.",
   "message.roadside_market.layout_single_shop": "Vain yksi kauppa on jäljellä: nykyaikainen lähtöpaikalla (X=%s, Z=%s). Toinen kauppa poistettiin.",
-  "message.roadside_market.shelf_locked": "Vain näyttö: hyllytuotteita ei voi ottaa - osta ne luettelon kautta!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Vain näyttö: hyllytuotteita ei voi ottaa - osta ne luettelon kautta!"
 }

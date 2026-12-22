@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Придорожный маркет: X=%s, Z=%s (~%s блоков от вас).",
   "message.roadside_market.locator_none": "Маркет в этом мире ещё не сгенерирован — зайдите позже или исследуйте мир.",
   "message.roadside_market.layout_single_shop": "Оставлен один магазин — жёлтый, на стартовом месте (X=%s, Z=%s). Второй магазин убран.",
-  "message.roadside_market.shelf_locked": "Это витрина: товары с полок брать нельзя — покупайте их в каталоге!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Это витрина: товары с полок брать нельзя — покупайте их в каталоге!"
 }

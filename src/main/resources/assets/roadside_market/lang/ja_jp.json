@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "ロードサイド マーケット: X=%s、Z=%s (~%s ブロック離れています)。",
   "message.roadside_market.locator_none": "この世界ではまだ市場が生成されていません。後でもう一度試すか、探索してください。",
   "message.roadside_market.layout_single_shop": "残っているショップは 1 つだけです。スタート地点にある最新のショップ (X=%s、Z=%s) です。 2店舗目は撤去されました。",
-  "message.roadside_market.shelf_locked": "展示のみ: 棚にある商品はお持ち帰りできません。カタログからご購入ください。",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "展示のみ: 棚にある商品はお持ち帰りできません。カタログからご購入ください。"
 }

@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "السوق على جانب الطريق: X=%s، Z=%s (~%s على بعد بنايات).",
   "message.roadside_market.locator_none": "لم يتم إنشاء السوق في هذا العالم بعد - حاول مرة أخرى لاحقًا أو استكشف.",
   "message.roadside_market.layout_single_shop": "بقي متجر واحد فقط: المتجر الحديث في نقطة البداية (X=%s، Z=%s). تمت إزالة المحل الثاني.",
-  "message.roadside_market.shelf_locked": "العرض فقط: لا يمكن أخذ عناصر الرفوف - قم بشرائها من خلال الكتالوج!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "العرض فقط: لا يمكن أخذ عناصر الرفوف - قم بشرائها من خلال الكتالوج!"
 }

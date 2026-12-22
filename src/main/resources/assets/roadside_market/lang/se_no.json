@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Geaidnoguoras márkan: X=%s, Z=%s (~%s kvartála eret).",
   "message.roadside_market.locator_none": "Márkan ii leat vuos šaddan dán máilmmis — geahččal fas maŋŋelabbos dahje guorahallat.",
   "message.roadside_market.layout_single_shop": "Dušše okta gávpi lea báhcán: ođđaáigásaš gávpi álgobáikkis (X=%s, Z=%s). Nubbi gávpi váldojuvvui eret.",
-  "message.roadside_market.shelf_locked": "Dušše čájehit: gálvvuid ii sáhte váldit mielde — oastte daid kataloga bokte!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Dušše čájehit: gálvvuid ii sáhte váldit mielde — oastte daid kataloga bokte!"
 }

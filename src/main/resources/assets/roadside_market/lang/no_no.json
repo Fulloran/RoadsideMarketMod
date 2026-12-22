@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Veikantmarked: X=%s, Z=%s (~%s kvartaler unna).",
   "message.roadside_market.locator_none": "Markedet har ikke generert i denne verden ennå - prøv igjen senere eller utforsk.",
   "message.roadside_market.layout_single_shop": "Bare én butikk gjenstår: den moderne på startstedet (X=%s, Z=%s). Den andre butikken ble fjernet.",
-  "message.roadside_market.shelf_locked": "Vis kun: hyllevarer kan ikke tas med - kjøp dem gjennom katalogen!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Vis kun: hyllevarer kan ikke tas med - kjøp dem gjennom katalogen!"
 }

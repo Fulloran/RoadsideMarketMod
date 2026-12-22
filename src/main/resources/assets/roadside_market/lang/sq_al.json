@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Tregu buzë rrugës: X=%s, Z=%s (~%s blloqe larg).",
   "message.roadside_market.locator_none": "Tregu nuk është krijuar ende në këtë botë - provoni përsëri më vonë ose eksploroni.",
   "message.roadside_market.layout_single_shop": "Mbetet vetëm një dyqan: ai modern në fillim (X=%s, Z=%s). Dyqani i dytë u hoq.",
-  "message.roadside_market.shelf_locked": "Afisho vetëm: artikujt e raftit nuk mund të merren - blini ato përmes katalogut!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Afisho vetëm: artikujt e raftit nuk mund të merren - blini ato përmes katalogut!"
 }

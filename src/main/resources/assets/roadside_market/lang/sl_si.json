@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Obcestna tržnica: X=%s, Z=%s (~%s ulic stran).",
   "message.roadside_market.locator_none": "Trg na tem svetu še ni bil ustvarjen - poskusite znova pozneje ali raziščite.",
   "message.roadside_market.layout_single_shop": "Ostaja samo ena trgovina: moderna na startnem mestu (X=%s, Z=%s). Druga trgovina je bila odstranjena.",
-  "message.roadside_market.shelf_locked": "Samo razstava: artiklov s polic ni mogoče prevzeti — kupite jih v katalogu!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Samo razstava: artiklov s polic ni mogoče prevzeti — kupite jih v katalogu!"
 }

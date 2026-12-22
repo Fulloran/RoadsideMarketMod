@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Mercado à beira da estrada: X=%s, Z=%s (~%s quarteirões de distância).",
   "message.roadside_market.locator_none": "O mercado ainda não foi gerado neste mundo – tente novamente mais tarde ou explore.",
   "message.roadside_market.layout_single_shop": "Resta apenas uma loja: a moderna no ponto de partida (X=%s, Z=%s). A segunda loja foi removida.",
-  "message.roadside_market.shelf_locked": "Apenas exposição: os artigos de prateleira não podem ser levados – compre-os através do catálogo!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Apenas exposição: os artigos de prateleira não podem ser levados – compre-os através do catálogo!"
 }

@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Margaidh ri taobh an rathaid: X=%s, Z=%s (~%s blocaichean air falbh).",
   "message.roadside_market.locator_none": "Chan eil a’ mhargaidh air gineadh san t-saoghal seo fhathast - feuch a-rithist nas fhaide air adhart no rannsaich.",
   "message.roadside_market.layout_single_shop": "Chan eil ach aon bhùth air fhàgail: am fear ùr air an àite tòiseachaidh (X=%s, Z=%s). Chaidh an dàrna bùth a thoirt air falbh.",
-  "message.roadside_market.shelf_locked": "Taisbeanadh a-mhàin: chan urrainnear stuthan sgeilp a thoirt - ceannaich iad tron ​​​​chatalog!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Taisbeanadh a-mhàin: chan urrainnear stuthan sgeilp a thoirt - ceannaich iad tron ​​​​chatalog!"
 }

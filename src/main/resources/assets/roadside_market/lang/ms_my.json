@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Pasar Tepi Jalan: X=%s, Z=%s (~%s blok jauhnya).",
   "message.roadside_market.locator_none": "Pasaran belum menjana di dunia ini lagi — cuba lagi kemudian atau teroka.",
   "message.roadside_market.layout_single_shop": "Hanya tinggal satu kedai: kedai moden di tempat permulaan (X=%s, Z=%s). Kedai kedua dibuang.",
-  "message.roadside_market.shelf_locked": "Paparan sahaja: barang rak tidak boleh diambil — beli melalui katalog!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Paparan sahaja: barang rak tidak boleh diambil — beli melalui katalog!"
 }

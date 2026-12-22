@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Straßenmarkt: X=%s, Z=%s (~%s Blocks entfernt).",
   "message.roadside_market.locator_none": "Der Markt hat sich auf dieser Welt noch nicht entwickelt – versuchen Sie es später noch einmal oder erkunden Sie ihn.",
   "message.roadside_market.layout_single_shop": "Nur ein Shop bleibt übrig: der moderne am Startplatz (X=%s, Z=%s). Der zweite Laden wurde entfernt.",
-  "message.roadside_market.shelf_locked": "Nur zur Anzeige: Regalartikel können nicht mitgenommen werden – kaufen Sie sie über den Katalog!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Nur zur Anzeige: Regalartikel können nicht mitgenommen werden – kaufen Sie sie über den Katalog!"
 }

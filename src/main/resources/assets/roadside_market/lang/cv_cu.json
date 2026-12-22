@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Ҫул хӗрринчи пасар: X=%s, Z=%s (~%s ҫывӑхра).",
   "message.roadside_market.locator_none": "Ҫак тӗнчере рынок ҫуралман-ха — каярахпа тепӗр хут пӑхса тухӑр е тӗпчесе пӗлӗр.",
   "message.roadside_market.layout_single_shop": "Пӗр лавкка ҫеҫ юлнӑ: пуҫламӑш вырӑнти хальхи (X=%s, Z=%s). Иккӗмӗш лавккана кӑларса пӑрахнӑ.",
-  "message.roadside_market.shelf_locked": "Кӑтартма ҫеҫ: ҫӳлӗк ҫинчи япаласене илме юрамасть — вӗсене каталог урлӑ туянӑр!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Кӑтартма ҫеҫ: ҫӳлӗк ҫинчи япаласене илме юрамасть — вӗсене каталог урлӑ туянӑр!"
 }

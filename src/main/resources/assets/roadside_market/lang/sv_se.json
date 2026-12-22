@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Marknad vid vägkanten: X=%s, Z=%s (~%s kvarter bort).",
   "message.roadside_market.locator_none": "Marknaden har inte skapats i den här världen ännu - försök igen senare eller utforska.",
   "message.roadside_market.layout_single_shop": "Endast en butik återstår: den moderna på startplatsen (X=%s, Z=%s). Den andra butiken togs bort.",
-  "message.roadside_market.shelf_locked": "Endast visning: hyllartiklar kan inte tas - köp dem via katalogen!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Endast visning: hyllartiklar kan inte tas - köp dem via katalogen!"
 }

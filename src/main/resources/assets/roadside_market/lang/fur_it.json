@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Marcjât dongje de strade: X=%s, Z=%s (~%s blocs di distance).",
   "message.roadside_market.locator_none": "Il marcjât a nol è ancjemò gjenerât in chest mont - provâ di gnûf plui indenant o esplorâ.",
   "message.roadside_market.layout_single_shop": "Al reste dome une buteghe: chê moderne sul pont di partence (X=%s, Z=%s). La seconde buteghe e fo gjavade vie.",
-  "message.roadside_market.shelf_locked": "Dome mostrâ: i ogjets de scatole no si puedin cjapâ - comprâju traviers dal catalic!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Dome mostrâ: i ogjets de scatole no si puedin cjapâ - comprâju traviers dal catalic!"
 }

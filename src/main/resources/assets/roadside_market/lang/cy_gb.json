@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Marchnad Ymyl Ffordd: X=%s, Z=%s (~%s blociau i ffwrdd).",
   "message.roadside_market.locator_none": "Nid yw'r farchnad wedi cynhyrchu yn y byd hwn eto - ceisiwch eto yn nes ymlaen neu archwilio.",
   "message.roadside_market.layout_single_shop": "Dim ond un siop sydd ar ôl: yr un fodern yn y man cychwyn (X=%s, Z=%s). Tynnwyd yr ail siop.",
-  "message.roadside_market.shelf_locked": "Arddangos yn unig: ni ellir cymryd eitemau silff - prynwch nhw trwy'r catalog!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Arddangos yn unig: ni ellir cymryd eitemau silff - prynwch nhw trwy'r catalog!"
 }

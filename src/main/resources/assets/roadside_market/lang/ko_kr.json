@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "길가 시장: X=%s, Z=%s(~%s 블록 거리).",
   "message.roadside_market.locator_none": "이 세상에는 아직 시장이 형성되지 않았습니다. 나중에 다시 시도하거나 탐색해 보세요.",
   "message.roadside_market.layout_single_shop": "단 하나의 상점만 남습니다. 시작 지점에 있는 현대식 상점입니다(X=%s, Z=%s). 두 번째 상점이 제거되었습니다.",
-  "message.roadside_market.shelf_locked": "전시 전용: 선반 품목은 가져갈 수 없습니다. 카탈로그를 통해 구매하세요!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "전시 전용: 선반 품목은 가져갈 수 없습니다. 카탈로그를 통해 구매하세요!"
 }

@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "שוק בצד הדרך: X=%s, Z=%s (~%s רחובות משם).",
   "message.roadside_market.locator_none": "השוק עדיין לא נוצר בעולם הזה - נסה שוב מאוחר יותר או חקור.",
   "message.roadside_market.layout_single_shop": "נותרה רק חנות אחת: המודרנית במקום ההתחלה (X=%s, Z=%s). החנות השנייה הוסרה.",
-  "message.roadside_market.shelf_locked": "תצוגה בלבד: לא ניתן לקחת פריטי מדף - קנה אותם דרך הקטלוג!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "תצוגה בלבד: לא ניתן לקחת פריטי מדף - קנה אותם דרך הקטלוג!"
 }

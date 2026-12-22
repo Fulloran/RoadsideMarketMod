@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Rynek przi drōdze: X=%s, Z=%s (~%s blokōw ôd niego).",
   "message.roadside_market.locator_none": "Rynek niy wygenerowoł sie jeszcze na tym świecie — sprōbuj niyskorzij abo ôdkryj.",
   "message.roadside_market.layout_single_shop": "Zostowo ino jedyn sklep: moderny na zaczōntku (X=%s, Z=%s). Drugi sklep bōł usuniynty.",
-  "message.roadside_market.shelf_locked": "Ino wyświytlacz: przedmiotōw na rygałach niy idzie brać — kupij je bez katalog!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Ino wyświytlacz: przedmiotōw na rygałach niy idzie brać — kupij je bez katalog!"
 }

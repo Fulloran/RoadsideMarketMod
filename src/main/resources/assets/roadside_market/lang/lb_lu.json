@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Stroossemarkt: X=%s, Z=%s (~%s Blocks ewech).",
   "message.roadside_market.locator_none": "De Maart huet nach net op dëser Welt generéiert - probéiert méi spéit nach eng Kéier oder entdeckt.",
   "message.roadside_market.layout_single_shop": "Nëmmen ee Buttek bleift: dee modernen um Startplatz (X=%s, Z=%s). Den zweete Buttek gouf ewechgeholl.",
-  "message.roadside_market.shelf_locked": "Nëmmen affichéieren: Regalartikele kënnen net matgeholl ginn - kaaft se duerch de Katalog!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Nëmmen affichéieren: Regalartikele kënnen net matgeholl ginn - kaaft se duerch de Katalog!"
 }

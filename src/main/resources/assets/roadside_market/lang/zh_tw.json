@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "路邊市場：X=%s，Z=%s（~%s 個街區遠）。",
   "message.roadside_market.locator_none": "這個世界還沒有產生市場——稍後再試或探索。",
   "message.roadside_market.layout_single_shop": "只剩下一家商店：位於起點的現代商店（X=%s，Z=%s）。第二家店被拆除。",
-  "message.roadside_market.shelf_locked": "僅展示：貨架上的商品不能拿走－透過目錄購買！",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "僅展示：貨架上的商品不能拿走－透過目錄購買！"
 }

@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Teeäärne turg: X=%s, Z=%s (~%s kvartali kaugusel).",
   "message.roadside_market.locator_none": "Turg pole siin maailmas veel tekkinud – proovige hiljem uuesti või uurige.",
   "message.roadside_market.layout_single_shop": "Alles on vaid üks pood: moodne stardipaigas (X=%s, Z=%s). Teine pood eemaldati.",
-  "message.roadside_market.shelf_locked": "Ainult kuva: riiulikaupu ei saa võtta – ostke need kataloogi kaudu!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Ainult kuva: riiulikaupu ei saa võtta – ostke need kataloogi kaudu!"
 }

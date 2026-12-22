@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Makeke ma Alanui: X=%s, Z=%s (~%s poloka kaawale).",
   "message.roadside_market.locator_none": "ʻAʻole i hoʻokumu ʻia ka mākeke ma kēia ao - e hoʻāʻo hou ma hope a ʻimi paha.",
   "message.roadside_market.layout_single_shop": "Hoʻokahi wale nō hale kūʻai i koe: ʻo ka hale kūʻai hou ma ka wahi hoʻomaka (X=%s, Z=%s). Ua wehe ʻia ka hale kūʻai ʻelua.",
-  "message.roadside_market.shelf_locked": "Hōʻike wale: ʻaʻole hiki ke lawe ʻia nā mea pā - kūʻai iā lākou ma o ka papa inoa!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Hōʻike wale: ʻaʻole hiki ke lawe ʻia nā mea pā - kūʻai iā lākou ma o ka papa inoa!"
 }

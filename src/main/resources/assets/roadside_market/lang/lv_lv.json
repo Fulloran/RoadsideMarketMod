@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Ceļmalas tirgus: X=%s, Z=%s (~%s kvartālu attālumā).",
   "message.roadside_market.locator_none": "Tirgus šajā pasaulē vēl nav izveidojies — vēlāk mēģiniet vēlreiz vai izpētiet.",
   "message.roadside_market.layout_single_shop": "Palicis tikai viens veikals: modernais starta vietā (X=%s, Z=%s). Otrais veikals tika noņemts.",
-  "message.roadside_market.shelf_locked": "Tikai displejs: plauktu preces nevar paņemt — iegādājieties tās no kataloga!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Tikai displejs: plauktu preces nevar paņemt — iegādājieties tās no kataloga!"
 }

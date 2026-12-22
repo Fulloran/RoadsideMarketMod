@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Прыдарожны рынак: X=%s, Z=%s (~%s кварталаў).",
   "message.roadside_market.locator_none": "Рынак яшчэ не сфармаваўся ў гэтым свеце — паспрабуйце пазней або даследуйце.",
   "message.roadside_market.layout_single_shop": "Засталася толькі адна крама: сучасная на месцы старту (X=%s, Z=%s). Другі цэх знялі.",
-  "message.roadside_market.shelf_locked": "Толькі дэманстрацыя: тавары з паліцы браць нельга — купляйце па каталогу!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Толькі дэманстрацыя: тавары з паліцы браць нельга — купляйце па каталогу!"
 }

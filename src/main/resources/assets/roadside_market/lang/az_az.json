@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Yolkənarı Bazar: X=%s, Z=%s (~%s blok uzaqda).",
   "message.roadside_market.locator_none": "Bazar bu dünyada hələ yaranmayıb – sonra yenidən cəhd edin və ya araşdırın.",
   "message.roadside_market.layout_single_shop": "Yalnız bir dükan qalıb: başlanğıc yerində müasir mağaza (X=%s, Z=%s). İkinci mağaza çıxarıldı.",
-  "message.roadside_market.shelf_locked": "Yalnız ekran: rəf əşyaları götürülə bilməz — onları kataloq vasitəsilə alın!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Yalnız ekran: rəf əşyaları götürülə bilməz — onları kataloq vasitəsilə alın!"
 }

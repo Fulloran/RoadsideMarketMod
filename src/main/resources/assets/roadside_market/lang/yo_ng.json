@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Ọja lẹba opopona: X=%s, Z=%s (~%s awọn bulọọki sẹsẹ).",
   "message.roadside_market.locator_none": "Ọja naa ko ti ṣe ipilẹṣẹ ni agbaye yii sibẹsibẹ - gbiyanju lẹẹkansi nigbamii tabi ṣawari.",
   "message.roadside_market.layout_single_shop": "Ile itaja kan ṣoṣo ni o ku: ti ode oni lori aaye ibẹrẹ (X=%s, Z=%s). Ile itaja keji ti yọ kuro.",
-  "message.roadside_market.shelf_locked": "Ifihan nikan: awọn ohun selifu ko le ṣe mu - ra wọn nipasẹ katalogi!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Ifihan nikan: awọn ohun selifu ko le ṣe mu - ra wọn nipasẹ katalogi!"
 }

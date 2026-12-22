@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Крайпътен пазар: X=%s, Z=%s (~%s пресечки).",
   "message.roadside_market.locator_none": "Пазарът все още не е генериран в този свят — опитайте отново по-късно или проучете.",
   "message.roadside_market.layout_single_shop": "Остава само един магазин: модерният на стартовата точка (X=%s, Z=%s). Вторият магазин беше премахнат.",
-  "message.roadside_market.shelf_locked": "Само показване: артикулите от рафта не могат да се вземат — купете ги чрез каталога!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Само показване: артикулите от рафта не могат да се вземат — купете ги чрез каталога!"
 }

@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "Markt langs de weg: X=%s, Z=%s (~%s blokken verderop).",
   "message.roadside_market.locator_none": "De markt heeft nog niet gegenereerd in deze wereld – probeer het later opnieuw of verken.",
   "message.roadside_market.layout_single_shop": "Er blijft slechts één winkel over: de moderne op de startplek (X=%s, Z=%s). De tweede winkel werd verwijderd.",
-  "message.roadside_market.shelf_locked": "Alleen weergeven: plankartikelen kunnen niet worden meegenomen - koop ze via de catalogus!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "Alleen weergeven: plankartikelen kunnen niet worden meegenomen - koop ze via de catalogus!"
 }

@@ -144,6 +144,5 @@
   "message.roadside_market.locator_found": "بازار کنار جاده: X=%s، Z=%s (~%s بلوک دورتر).",
   "message.roadside_market.locator_none": "بازار هنوز در این دنیا ایجاد نشده است - بعداً دوباره امتحان کنید یا کاوش کنید.",
   "message.roadside_market.layout_single_shop": "فقط یک مغازه باقی مانده است: مغازه مدرن در نقطه شروع (X=%s، Z=%s). مغازه دوم حذف شد.",
-  "message.roadside_market.shelf_locked": "فقط نمایش: اقلام قفسه را نمی توان برد - آنها را از طریق کاتالوگ خریداری کنید!",
-  "screen.roadside_market.support": "♥ Support"
+  "message.roadside_market.shelf_locked": "فقط نمایش: اقلام قفسه را نمی توان برد - آنها را از طریق کاتالوگ خریداری کنید!"
 }
