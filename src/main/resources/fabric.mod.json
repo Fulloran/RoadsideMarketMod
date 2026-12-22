@@ -8,6 +8,11 @@
 		"Fulloran"
 	],
 	"license": "MIT",
+	"contact": {
+		"homepage": "https://github.com/Fulloran/RoadsideMarketMod",
+		"sources": "https://github.com/Fulloran/RoadsideMarketMod",
+		"issues": "https://github.com/Fulloran/RoadsideMarketMod/issues"
+	},
 	"icon": "assets/roadside_market/icon.png",
 	"environment": "*",
 	"entrypoints": {
