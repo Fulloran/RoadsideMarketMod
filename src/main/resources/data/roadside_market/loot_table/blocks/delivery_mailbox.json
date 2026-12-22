@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": { "type": "minecraft:survives_explosion" },
+      "entries": [
+        { "type": "minecraft:item", "name": "roadside_market:delivery_mailbox" }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "roadside_market:blocks/delivery_mailbox"
+}

@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "roadside_market",
+	"version": "${version}",
+	"name": "Roadside Market",
+	"description": "Balanced survival economy mod featuring Roadside Mini-Mall structures, Mobile Suppliers, dynamic daily deals, security zones, and parcel delivery orders.",
+	"authors": [
+		"Fulloran"
+	],
+	"license": "MIT",
+	"icon": "assets/roadside_market/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.fulloran.roadsidemarket.RoadsideMarketMod"
+		],
+		"client": [
+			"com.fulloran.roadsidemarket.client.RoadsideMarketClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

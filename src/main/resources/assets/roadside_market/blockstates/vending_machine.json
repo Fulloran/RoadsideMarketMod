@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "roadside_market:block/vending_machine" },
+    "facing=east":  { "model": "roadside_market:block/vending_machine", "y": 90 },
+    "facing=south": { "model": "roadside_market:block/vending_machine", "y": 180 },
+    "facing=west":  { "model": "roadside_market:block/vending_machine", "y": 270 }
+  }
+}

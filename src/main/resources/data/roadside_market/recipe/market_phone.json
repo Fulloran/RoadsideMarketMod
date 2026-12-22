@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone",
+    "G": "minecraft:glass_pane",
+    "C": "roadside_market:market_credit_card"
+  },
+  "pattern": [
+    "IGI",
+    "IRI",
+    "ICI"
+  ],
+  "result": { "id": "roadside_market:market_phone" }
+}

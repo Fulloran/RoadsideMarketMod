@@ -1,0 +1,10 @@
+{
+  "fabric:type": "roadside_market:obj",
+  "parent": "minecraft:block/block",
+  "obj": "roadside_market:models/obj/parcel_crate.obj",
+  "light_emission": 0,
+  "textures": {
+    "texture": "roadside_market:block/parcel_crate",
+    "particle": "roadside_market:block/parcel_crate"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "B": "minecraft:blue_dye",
+    "C": "minecraft:chest"
+  },
+  "pattern": [
+    "IBI",
+    "ICI",
+    " I "
+  ],
+  "result": { "id": "roadside_market:delivery_mailbox" }
+}

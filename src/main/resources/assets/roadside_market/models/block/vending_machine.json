@@ -1,0 +1,10 @@
+{
+  "fabric:type": "roadside_market:obj",
+  "parent": "minecraft:block/block",
+  "obj": "roadside_market:models/obj/vending_machine.obj",
+  "light_emission": 4,
+  "textures": {
+    "texture": "roadside_market:block/vending_machine",
+    "particle": "roadside_market:block/vending_machine"
+  }
+}

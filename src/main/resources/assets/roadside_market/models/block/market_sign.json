@@ -1,0 +1,10 @@
+{
+  "fabric:type": "roadside_market:obj",
+  "parent": "minecraft:block/block",
+  "obj": "roadside_market:models/obj/market_sign.obj",
+  "light_emission": 4,
+  "textures": {
+    "texture": "roadside_market:block/market_sign",
+    "particle": "roadside_market:block/market_sign"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": "minecraft:leather",
+    "G": "minecraft:gold_ingot",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "LGL",
+    "LIL",
+    "LLL"
+  ],
+  "result": {
+    "id": "roadside_market:market_wallet"
+  }
+}

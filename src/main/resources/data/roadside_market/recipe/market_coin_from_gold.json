@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "roadside_market:market_coin",
+    "count": 8
+  }
+}
